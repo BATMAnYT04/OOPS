@@ -232,10 +232,55 @@ const beforeDrop=()=>false;const pavo=document.querySelector('#pavo'),card=docum
 const fmt=(d,short=false)=>new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:short?'short':'long',year:'numeric',...(short?{}:{hour:'numeric',minute:'2-digit'})}).format(new Date(d));
 const poster=(el,url)=>{if(!el||!url)return;try{let u=new URL(url,location.origin);if(u.protocol==='https:')el.style.backgroundImage='linear-gradient(180deg,#10090f22,#10090f66),url('+JSON.stringify(u.href)+')'}catch{}};
 const label=(e,ts)=>e.status==='sold_out'?'Sold out':e.sales_status==='paused'?'Sales paused':e.sales_status==='open'&&ts.length?ts.map(t=>t.name+' — '+Number(t.price).toLocaleString('en-IN',{style:'currency',currency:'INR'})).join(' / ')+' · PAVO Event Details':'Passes dropping soon';
-function previewLink(e,ts){if(e.status!=='published'||e.sales_status!=='open'||!ts.length)return null;let a=node('a','booking-link','View passes ↗');a.href='https://rzp.io/rzp/CAfKTam';;return a}
+const bookingDestination='https://rzp.io/rzp/CAfKTam';
+let activePasses=[];
+function previewLink(e,ts){if(e.status!=='published'||e.sales_status!=='open'||!ts.length)return null;let a=node('button','booking-link','View passes ↗');a.type='button';a.setAttribute('aria-haspopup','dialog');a.addEventListener('click',()=>openPassSelector(e,ts));return a}
+function openPassSelector(e,ts){
+ const dlg=document.getElementById('pavo-pass-dialog'),list=document.getElementById('pavo-pass-list'),heading=document.getElementById('pavo-pass-event');
+ if(!dlg||!list)return;heading.textContent=e.name||'PAVO';list.replaceChildren();
+ ts.forEach(t=>{
+  const item=node('article','pavo-pass-card');
+  const meta=node('div','pavo-pass-info');
+  meta.append(node('strong','',t.name||'Event pass'),node('span','',Number(t.price).toLocaleString('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0})));
+  const action=node('a','pavo-pass-action','Continue ↗');
+  action.href=bookingDestination;action.target='_blank';action.rel='noopener noreferrer';action.setAttribute('aria-label','Continue for '+(t.name||'event pass'));
+  item.append(meta,action);list.append(item);
+ });
+ if(!dlg.open)dlg.showModal();
+}
+
 function node(tag,cls,txt){let n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n}
 async function refresh(){try{let es=await get('events?select=id,name,description,venue,event_date,poster_url,status,sales_status&status=in.(published,sold_out)&order=event_date.asc');let ts=[];if(es.some(e=>e.sales_status==='open'&&e.status==='published'))ts=await get('ticket_types?select=event_id,name,price&active=eq.true');let p=es.find(e=>/^pavo\b/i.test(e.name));if(pavo)pavo.hidden=!p&&!beforeDrop();if(card)card.hidden=!p;document.querySelectorAll('.mh-ticket,.nav a[href="#pavo"]').forEach(n=>n.hidden=!p);if(p){let d=new Date(p.event_date),parts=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'2-digit'}).formatToParts(d),v=k=>parts.find(x=>x.type===k)?.value||'';let day=document.querySelector('.mh-date strong'),month=document.querySelector('.mh-date small');if(day)day.textContent=v('day');if(month)month.textContent=v('month').toUpperCase()+' / '+v('year');}if(p){let t=ts.filter(t=>t.event_id===p.id),s=label(p,t);let facts=pavo.querySelectorAll('.facts .fact strong');if(facts[0])facts[0].textContent=fmt(p.event_date);if(facts[1])facts[1].textContent=beforeDrop()?'Revealing at 6:30 PM':(p.venue||'To be announced');if(facts[2])facts[2].textContent=beforeDrop()?'Early bird drop at 6:30 PM':s;pavo.querySelectorAll('.booking-preview-link,.booking-link').forEach(n=>n.remove());let link=beforeDrop()?null:previewLink(p,t);if(link)pavo.querySelector('.facts')?.after(link);let desc=pavo.querySelector('h2 + p');if(desc&&p.description&&!beforeDrop()){desc.textContent=p.description;desc.style.whiteSpace='pre-line'}let date=pavo.querySelector('.art-bottom span:last-child');if(date)date.textContent=fmt(p.event_date,true).toUpperCase();if(!beforeDrop())poster(pavo.querySelector('.pavo-art'),p.poster_url);if(card){card.querySelector('.tag').textContent=fmt(p.event_date,true).toUpperCase();card.querySelector('.card-body p').textContent=beforeDrop()?'Early bird passes + venue reveal at 6:30 PM':s;if(!beforeDrop())poster(card.querySelector('.media'),p.poster_url)}}grid?.querySelectorAll('.db-event').forEach(n=>n.remove());for(let e of es.filter(e=>e!==p)){let a=node('article','event-card db-event'),m=node('div','media'),b=node('div','card-body'),d=node('div');m.append(node('span','tag',fmt(e.event_date,true)));poster(m,e.poster_url);d.append(node('div','meta muted',fmt(e.event_date)),node('h3','',e.name),node('p','',e.description||''),node('p','',e.venue||'Venue to be announced'),node('p','',label(e,ts.filter(t=>t.event_id===e.id))));let link=previewLink(e,ts.filter(t=>t.event_id===e.id));if(link)d.append(link);b.append(d);a.append(m,b);grid?.append(a)}}catch(e){if(pavo)pavo.hidden=!beforeDrop();if(card)card.hidden=true;document.querySelectorAll('.mh-ticket,.nav a[href="#pavo"]').forEach(n=>n.hidden=true);grid?.querySelectorAll('.db-event').forEach(n=>n.remove());console.warn('Unable to load current event listings',e)}}
 if(pavo)pavo.hidden=true;if(card)card.hidden=true;refresh();window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});setInterval(refresh,60000);
+</script>
+<style>
+#pavo-pass-dialog{box-sizing:border-box;width:min(94vw,640px);max-height:min(85vh,85dvh);overflow:auto;border:1px solid #ffffff40;border-radius:22px;background:radial-gradient(ellipse at top right,#322531,#100d14 68%);color:#f4ecf0;padding:clamp(20px,4vw,32px);box-shadow:0 24px 100px #000b}
+#pavo-pass-dialog::backdrop{background:#050309d9;backdrop-filter:blur(9px)}
+.pavo-pass-top{display:flex;align-items:start;justify-content:space-between;gap:16px}
+.pavo-pass-kicker{font:11px/1.5 monospace;letter-spacing:.16em;color:#c9b9cd}
+#pavo-pass-dialog h2{font-size:clamp(32px,6vw,46px);letter-spacing:-.055em;margin:10px 0 8px}
+#pavo-pass-dialog p{color:#c9bec7;line-height:1.5;margin:0 0 20px}
+#pavo-pass-close{flex:none;width:42px;height:42px;border:1px solid #ffffff55;border-radius:50%;background:transparent;color:#fff;font-size:25px}
+#pavo-pass-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.pavo-pass-card{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0;padding:19px;border:1px solid #ffffff36;border-radius:16px;background:linear-gradient(140deg,#ffffff13,#ffffff05)}
+.pavo-pass-info{display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
+.pavo-pass-info strong{font-size:clamp(18px,3.3vw,23px);line-height:1.2}
+.pavo-pass-info span{font-size:21px;font-weight:700;color:#e6dfe7}
+.pavo-pass-action{display:flex;justify-content:space-between;align-items:center;min-height:48px;border:1px solid #e8e3e7;border-radius:12px;padding:12px 16px;background:#e8e3e7;color:#171019;font-weight:700;text-decoration:none}
+.pavo-pass-action:hover,.pavo-pass-action:focus-visible{background:white}
+#pavo-pass-dialog .pavo-pass-foot{font-size:12px;margin:18px 0 0;color:#bdb3bc}
+@media(max-width:540px){#pavo-pass-dialog{width:100%;max-width:100%;max-height:84dvh;margin:auto 0 0;border-radius:22px 22px 0 0;padding:22px 18px max(22px,env(safe-area-inset-bottom))}#pavo-pass-list{grid-template-columns:1fr}.pavo-pass-card{flex-direction:row;align-items:center;gap:12px}.pavo-pass-action{flex:none;min-width:110px;justify-content:center}.pavo-pass-info strong{font-size:17px}.pavo-pass-info span{font-size:19px}}
+@media(max-width:360px){.pavo-pass-card{flex-direction:column;align-items:stretch}.pavo-pass-action{width:100%}}
+#pavo .booking-link{cursor:pointer}
+</style>
+<dialog id="pavo-pass-dialog" aria-labelledby="pavo-pass-title">
+ <div class="pavo-pass-top"><div><span class="pavo-pass-kicker">OOPS! / EVENT PASSES</span><h2 id="pavo-pass-title">Choose your pass.</h2></div><button id="pavo-pass-close" type="button" aria-label="Close pass selection">×</button></div>
+ <p id="pavo-pass-event">PAVO</p>
+ <div id="pavo-pass-list"></div>
+ <p class="pavo-pass-foot">Select a pass to continue. Availability and final details are confirmed on the next page.</p>
+</dialog>
+<script>
+(()=>{const dialog=document.getElementById('pavo-pass-dialog');if(!dialog)return;dialog.querySelector('#pavo-pass-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})})();
 </script><style>
 #pavo-terms-dialog{box-sizing:border-box;width:min(92vw,480px);max-height:85vh;max-height:85dvh;overflow:auto;border:1px solid #ffffff35;border-radius:22px;background:#15131b;color:#fff;padding:26px;font-family:inherit;box-shadow:0 24px 100px #0009}#pavo-terms-dialog::backdrop{background:#08070bc9;backdrop-filter:blur(8px)}#pavo-terms-dialog h2{font-size:30px;margin:12px 0}#pavo-terms-dialog li{margin:10px 0;line-height:1.5;font-size:14px}#pavo-terms-dialog ul{padding-left:20px}#pavo-terms-dialog button{cursor:pointer;font:inherit}#pavo-terms-close{float:right;background:transparent;color:white;border:0;font-size:24px!important}#pavo-terms-ok{width:100%;padding:14px;border:0;border-radius:12px;background:#eee;color:#17131c;font-weight:700!important;margin-top:16px}#pavo-terms-ok:disabled{opacity:.45}#pavo-terms-dialog label{display:flex;gap:10px;align-items:flex-start;font-size:14px}
 </style>
