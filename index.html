@@ -232,8 +232,17 @@ const beforeDrop=()=>false;const pavo=document.querySelector('#pavo'),card=docum
 const fmt=(d,short=false)=>new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:short?'short':'long',year:'numeric',...(short?{}:{hour:'numeric',minute:'2-digit'})}).format(new Date(d));
 const poster=(el,url)=>{if(!el||!url)return;try{let u=new URL(url,location.origin);if(u.protocol==='https:')el.style.backgroundImage='linear-gradient(180deg,#10090f22,#10090f66),url('+JSON.stringify(u.href)+')'}catch{}};
 const label=(e,ts)=>e.status==='sold_out'?'Sold out':e.sales_status==='paused'?'Sales paused':e.sales_status==='open'&&ts.length?ts.map(t=>t.name+' — '+Number(t.price).toLocaleString('en-IN',{style:'currency',currency:'INR'})).join(' / ')+' · PAVO Event Details':'Passes dropping soon';
-const bookingDestination='https://rzp.io/rzp/CAfKTam';
+const bookingDestinations={
+ individual:'https://rzp.io/rzp/V8JxPZu',
+ outsider:'https://rzp.io/rzp/3m6TojE2'
+};
 let activePasses=[];
+function passBookingDestination(name){
+ const normalized=String(name||'').toLowerCase();
+ if(normalized.includes('individual'))return bookingDestinations.individual;
+ if(normalized.includes('outsider'))return bookingDestinations.outsider;
+ return null;
+}
 function previewLink(e,ts){if(e.status!=='published'||e.sales_status!=='open'||!ts.length)return null;let a=node('button','booking-link','View passes ↗');a.type='button';a.setAttribute('aria-haspopup','dialog');a.addEventListener('click',()=>openPassSelector(e,ts));return a}
 function openPassSelector(e,ts){
  const dlg=document.getElementById('pavo-pass-dialog'),list=document.getElementById('pavo-pass-list'),heading=document.getElementById('pavo-pass-event');
@@ -243,7 +252,16 @@ function openPassSelector(e,ts){
   const meta=node('div','pavo-pass-info');
   meta.append(node('strong','',t.name||'Event pass'),node('span','',Number(t.price).toLocaleString('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0})));
   const action=node('a','pavo-pass-action','Continue ↗');
-  action.href=bookingDestination;action.target='_blank';action.rel='noopener noreferrer';action.setAttribute('aria-label','Continue for '+(t.name||'event pass'));
+  const destination=passBookingDestination(t.name);
+  if(destination){
+   action.href=destination;action.target='_blank';action.rel='noopener noreferrer';
+   action.setAttribute('aria-label','Continue for '+(t.name||'event pass'));
+  }else{
+   action.textContent='Pass link unavailable';
+   action.setAttribute('aria-disabled','true');
+   action.style.opacity='.55';
+   action.style.pointerEvents='none';
+  }
   item.append(meta,action);list.append(item);
  });
  if(!dlg.open)dlg.showModal();
