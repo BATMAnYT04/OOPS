@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OOPS WYA | Afterparties, Concerts & Events in Delhi NCR</title>
 <meta name="description" content="OOPS WYA (Where You At?) brings together afterparties, concerts, student events, private celebrations and music experiences across Noida and Delhi NCR.">
-<meta name="theme-color" content="#07050d">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#07050d">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -60,7 +60,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-h
 .hero{min-height:22rem;background:radial-gradient(28rem 18rem at 88% 8%,rgba(168,72,216,.45),transparent 70%),var(--card)}
 .hero h1{font-size:clamp(3.4rem,11vw,7.4rem);background:linear-gradient(180deg,#fff,var(--pearl) 50%,#a98bc0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{font-size:1.1rem}
-.hero .logo{position:absolute;right:clamp(.8rem,3vw,1.8rem);top:clamp(.8rem,3vw,1.5rem);width:clamp(88px,15vw,132px);height:auto;mix-blend-mode:screen;transform:rotate(8deg);transition:transform .3s}
+.hero .logo-old{position:absolute;right:clamp(.8rem,3vw,1.8rem);top:clamp(.8rem,3vw,1.5rem);width:clamp(88px,15vw,132px);height:auto;mix-blend-mode:screen;transform:rotate(8deg);transition:transform .3s}
 .hero:hover .logo{transform:rotate(-6deg) scale(1.06)}
 .sticker{align-self:flex-start;background:var(--mag);color:var(--ink);border-radius:999px;padding:.35rem .95rem;font:800 1rem var(--display);transform:rotate(-4deg)}
 
@@ -98,10 +98,10 @@ textarea{min-height:8rem;resize:vertical;border-radius:22px}
 #sent{font-weight:700;background:var(--violet);color:#fff;border-radius:18px;padding:.9rem 1.1rem}
 
 .dock{position:fixed;left:50%;bottom:calc(.9rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;display:flex;gap:.2rem;padding:.4rem;border-radius:999px;background:rgba(24,14,42,.82);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 36px rgba(0,0,0,.55)}
-.dock a{display:flex;flex-direction:column;align-items:center;gap:.1rem;min-width:4.4rem;padding:.55rem .8rem;border-radius:999px;color:#a99bc4;text-decoration:none;font-size:.72rem;font-weight:700;transition:background .2s,color .2s}
+.dock a{display:flex;flex-direction:column;align-items:center;gap:.1rem;min-width:3.9rem;padding:.55rem .6rem;border-radius:999px;color:#a99bc4;text-decoration:none;font-size:.72rem;font-weight:700;transition:background .2s,color .2s}
 .dock a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .dock a[aria-current="page"]{background:linear-gradient(135deg,#f6ecf9,#c4a9d6);color:var(--ink)}
-@media(max-width:380px){.dock a{min-width:3.7rem;padding:.55rem .55rem}}
+@media(max-width:380px){.dock a{min-width:3.3rem;padding:.55rem .4rem}}
 
 dialog{border:1px solid var(--line);padding:1.6rem;width:min(34rem,100%);max-width:100%;margin:auto auto 0;border-radius:32px 32px 0 0;background:#1a1030;color:var(--txt);animation:up .3s ease}
 @media(min-width:700px){dialog{margin:auto;border-radius:32px}}
@@ -114,30 +114,94 @@ dialog ul{padding-left:1.2rem;display:grid;gap:.4rem;margin-bottom:1.2rem;color:
 .vh{position:absolute;left:-9999px}
 footer{text-align:center;color:var(--mute);font-size:.85rem;padding:2rem 0 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* ticker */
+.ticker{overflow:hidden;border-radius:999px;border:1px solid var(--line);background:var(--card);margin:.4rem 0 .9rem;transform:rotate(-1.2deg)}
+.track{display:flex;width:max-content;animation:slide 26s linear infinite}
+.track span{font:800 clamp(1.3rem,3.4vw,1.9rem)/1 var(--display);letter-spacing:-.02em;padding:.7rem 1.1rem;white-space:nowrap;background:linear-gradient(180deg,#fff,var(--pearl) 55%,#a98bc0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.track span.star{color:var(--mag);background:none;-webkit-background-clip:initial;background-clip:initial}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* logo button + burst */
+.hero .logo-btn{position:absolute;right:clamp(.8rem,3vw,1.8rem);top:clamp(.8rem,3vw,1.5rem);width:clamp(88px,15vw,132px);background:none;border:0;padding:0;cursor:pointer;border-radius:50%}
+.hero .logo-btn img{display:block;width:100%;height:auto;mix-blend-mode:screen;transform:rotate(8deg);transition:transform .3s}
+.hero .logo-btn:hover img{transform:rotate(-6deg) scale(1.06)}
+.hero .logo-btn:active img{transform:scale(.92)}
+.hint{position:absolute;right:clamp(.8rem,3vw,1.8rem);top:calc(clamp(.8rem,3vw,1.5rem) + clamp(88px,15vw,132px));width:clamp(88px,15vw,132px);text-align:center;font-size:.78rem;font-weight:700;color:var(--mute)}
+.burst{position:absolute;pointer-events:none;font:800 1.1rem var(--display);white-space:nowrap}
+/* ticket */
+.ticket{--pad:clamp(1.2rem,2.6vw,1.8rem)}
+.tile{--pad:clamp(1.2rem,2.6vw,1.8rem)}
+.ticket .facts{position:relative;border-top:2px dashed rgba(255,255,255,.45);padding-top:1.1rem;margin-top:.6rem}
+.ticket .facts::before,.ticket .facts::after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.ticket .facts::before{left:calc(-1*var(--pad) - 15px)}
+.ticket .facts::after{right:calc(-1*var(--pad) - 15px)}
+.barcode{height:42px;border-radius:6px;opacity:.85;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 5px,#fff 5px 6px,transparent 6px 11px,#fff 11px 14px,transparent 14px 16px)}
+.stub{font-size:.78rem;font-weight:700;opacity:.8;display:flex;justify-content:space-between;gap:1rem;margin-top:-.4rem}
+
+/* moments */
+.gallery{display:grid;gap:.8rem;grid-template-columns:repeat(3,1fr);grid-auto-rows:8.5rem;grid-auto-flow:dense}
+@media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:7rem}}
+.m{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;padding:0;cursor:pointer;grid-row:span 2;background:var(--card);color:var(--txt);transition:transform .2s}
+.m.tall{grid-row:span 3}.m.wide{grid-column:span 2}
+.m:hover{transform:scale(1.02) rotate(-.6deg)}
+.m img,.m video{width:100%;height:100%;object-fit:cover;display:block}
+.m.ph{display:grid;place-items:center;text-align:center;font:800 1.1rem var(--display);letter-spacing:-.02em}
+.m.ph:nth-child(3n+1){background:linear-gradient(145deg,#7a30dc,var(--violet))}
+.m.ph:nth-child(3n+2){background:linear-gradient(160deg,#300060,#150826)}
+.m.ph:nth-child(3n){background:linear-gradient(135deg,#faf3fc,#c9b3d8 45%,#f3e8f7 60%,#a68dbb);color:var(--ink)}
+.m.ph small{display:block;font:600 .78rem var(--body);opacity:.8;margin-top:.3rem}
+.play{position:absolute;left:.7rem;bottom:.7rem;width:2.4rem;height:2.4rem;border-radius:50%;background:rgba(7,5,13,.7);display:grid;place-items:center;font-size:.9rem;color:#fff;backdrop-filter:blur(6px)}
+.sub{font-size:clamp(2rem,6vw,3.2rem);margin:2.6rem 0 1.1rem;background:linear-gradient(180deg,#fff,var(--pearl) 50%,#a98bc0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.quotes{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.8rem;margin-inline:calc(-1*clamp(1rem,4vw,2rem));padding-inline:clamp(1rem,4vw,2rem)}
+.q{flex:0 0 min(86%,26rem);scroll-snap-align:start;border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem;min-height:15rem;border:1px solid var(--line);background:var(--card)}
+.q:nth-child(3n+1){background:linear-gradient(145deg,#7a30dc,var(--violet));color:#fff;border-color:#c07cf0}
+.q:nth-child(3n+2){background:linear-gradient(160deg,#300060,#150826);border-color:#4a1f86}
+.q:nth-child(3n){background:linear-gradient(135deg,#faf3fc,#c9b3d8 42%,#f3e8f7 58%,#a68dbb);color:var(--ink);border-color:#fff}
+.q blockquote{font:800 clamp(1.3rem,3vw,1.7rem)/1.1 var(--display);letter-spacing:-.03em}
+.q figcaption{font-weight:700;font-size:.9rem;display:flex;justify-content:space-between;gap:.6rem;align-items:center}
+.q .badge{font-size:.72rem;padding:.2rem .6rem;border-radius:999px;background:rgba(255,255,255,.2)}
+dialog.lb{width:min(920px,96vw);padding:.7rem;border-radius:28px;margin:auto;background:#0d0818}
+dialog.lb img,dialog.lb video{width:100%;max-height:78vh;object-fit:contain;border-radius:20px;display:block;background:#000}
+dialog.lb .acts{justify-content:flex-end;margin-top:.7rem}
+/* cursor trail */
+.trail{position:fixed;width:30px;height:30px;border-radius:50%;pointer-events:none;z-index:50;box-shadow:0 0 14px rgba(168,72,216,.7)}
+.vibes{padding:.3rem .45rem}
+html,body{overflow-x:clip}
+@media(max-width:700px){.vibes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.v{overflow-wrap:anywhere;hyphens:auto;min-width:0}
+@media(max-width:360px){.v{font-size:1.15rem;padding:1rem;min-height:8rem}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
-</head>
+<style>
+[hidden]{display:none!important}.feature-entry{margin:1rem 0;min-height:130px}.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}.feature-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.1rem,3vw,1.8rem);display:grid;gap:1rem;align-content:start;min-width:0;overflow-wrap:anywhere}.feature-card h2{font-size:clamp(1.6rem,4vw,2.6rem);line-height:.98}.feature-card p{color:var(--mute);font-size:.95rem}.feature-card .mini-note{font-size:.77rem}.feature-top,.feature-actions{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}.feature-top{justify-content:space-between}.feature-actions .btn,.feature-card>.btn{font-size:.86rem;padding:.7rem 1rem}.feature-actions .btn[aria-pressed=true]{background:var(--pearl);color:var(--ink);border-color:transparent}.span2{grid-column:span 2}.story-panel{background:linear-gradient(155deg,var(--deep),var(--card));min-height:190px;border:1px solid var(--line);border-radius:20px;padding:1.25rem;display:grid;gap:1rem;align-content:center;touch-action:pan-y}.story-panel h3{font-size:clamp(2rem,5vw,3.5rem);line-height:1.05}.story-panel .btn{justify-self:start}.reaction{border-radius:20px;padding:2rem 1rem;min-height:128px;border:1px solid var(--line);background:var(--deep);color:var(--txt);font:800 1.5rem var(--display);cursor:pointer}.reaction[data-state=go]{background:#eee;color:#111;border-color:#fff}.reaction[data-state=waiting]{background:#36313c;color:#fff}.stamp-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.stamp{border:1px dashed var(--line);border-radius:15px;padding:.75rem;text-align:center;color:var(--mute);font-size:.78rem;min-width:0}.stamp.earned{color:var(--txt);border-style:solid;background:var(--deep)}.stamp strong{display:block;font-size:1.6rem;line-height:1.3}.tracklist{padding-left:1.4rem;line-height:1.8}.archive-campaign{margin:1rem 0}.archive-campaign img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:17px}#event-status{color:var(--mute);margin-bottom:1rem}#live-more{margin-top:1rem}.pass-choice{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}.pass-choice .btn{flex:none}.dock{max-width:calc(100vw - 12px)}.dock a{min-width:0;flex:1;padding:.55rem .7rem}.dock a svg{flex:none}.entry-check{display:flex;align-items:start;gap:.65rem;margin:.8rem 0}.entry-check input{width:auto;flex:none;margin-top:.25rem}.btn:disabled{opacity:.5;cursor:not-allowed}.feature-entry .arrow{right:1rem;bottom:1rem}
+@media(max-width:700px){.feature-grid{grid-template-columns:1fr}.span2{grid-column:auto}.dock{width:max-content}.dock a{padding:.55rem .46rem;font-size:.68rem}.feature-card{border-radius:22px}.stamp-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.reaction,.feature-card,.story-panel{animation:none!important;transition:none!important}}
+</style></head>
 <body>
 <a class="vh" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="mark" href="#home" aria-label="OOPS! home"><img src="/favicon.png" alt="" width="38" height="38">OOPS!</a>
-  <a class="pill" href="#events"><i></i><span id="status">PAVO · 22 Dec</span></a>
+  <a class="pill" href="#events"><i></i><span id="status">Event updates</span></a>
 </div></header>
 
 <main id="main" class="wrap">
 
 <section class="screen" id="home" aria-label="Home">
+  <div class="ticker" aria-hidden="true"><div class="track"><span>WHERE YOU AT?</span><span class="star" aria-hidden="true">✺</span><span>OOPS!</span><span class="star" aria-hidden="true">✺</span><span>NOT YOUR USUAL PLANS</span><span class="star" aria-hidden="true">✺</span><span>OOPS! EVENTS</span><span class="star" aria-hidden="true">✺</span><span>DELHI NCR</span><span class="star" aria-hidden="true">✺</span><span>WHERE YOU AT?</span><span class="star" aria-hidden="true">✺</span><span>OOPS!</span><span class="star" aria-hidden="true">✺</span><span>NOT YOUR USUAL PLANS</span><span class="star" aria-hidden="true">✺</span><span>OOPS! EVENTS</span><span class="star" aria-hidden="true">✺</span><span>DELHI NCR</span><span class="star" aria-hidden="true">✺</span></div></div>
   <div class="bento">
     <div class="tile hero s4 r2">
-      <img class="logo" src="/favicon.png" alt="" width="132" height="132">
+      <button class="logo-btn" type="button" id="shout" aria-label="Make the logo shout"><img src="/favicon.png" alt="" width="132" height="132"></button>
+      <span class="hint" aria-hidden="true">tap it</span>
       <div><span class="sticker">wya?</span>
       <h1 style="margin-top:.8rem">Where<br>you at?</h1></div>
       <p>Afterparties, concerts and private celebrations across Delhi NCR. Not your usual plans.</p>
     </div>
-    <a class="tile violet s2" href="#events">
+    <a class="tile violet s2" id="home-pavo" href="#events">
       <span class="tag">Next up</span>
-      <div><div class="big" id="days">22</div><div class="lab" id="days-lab">December</div></div>
-      <h2>PAVO.<br>The afterparty</h2>
+      <div><div class="big" id="days">—</div><div class="lab" id="days-lab">Checking events</div></div>
+      <h2 id="home-event-name">Discover events.</h2>
       <span class="arrow" aria-hidden="true">↗</span>
     </a>
     <div class="tile chrome s2">
@@ -160,21 +224,24 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;padding:2rem 0 0}
       <span class="lab" style="color:var(--mute)">Got a plan?</span><h2>Spill it.</h2><span class="arrow" style="background:var(--violet);color:#fff" aria-hidden="true">↗</span>
     </a>
   </div>
+  <a class="tile feature-entry" href="#play"><h2>Play, explore, discover.</h2><p>Stories, the vault, music quizzes, arcade and more.</p><span class="arrow" aria-hidden="true">↗</span></a>
 </section>
 
 <section class="screen" id="events" aria-label="Events">
-  <h1 class="title">The plans.</h1>
+  <h1 class="title">The plans.</h1><p id="event-status" role="status">Loading current events…</p>
   <div class="bento">
-    <article class="tile violet s4">
-      <span class="tag">22 December 2026 · Afterparty</span>
+    <article class="tile violet s4 ticket" id="pavo-event" hidden>
+      <span class="tag" id="pavo-date">Loading event…</span>
       <h2 style="font-size:clamp(3.2rem,10vw,6.5rem)">PAVO.</h2>
-      <p>An exclusive afterparty by OOPS!. Good music, good company and a new chapter of unexpected moments.</p>
+      <p id="pavo-description">An exclusive alcohol-free student farewell experience by OOPS!.</p>
       <dl class="facts">
-        <dt>Venue</dt><dd>To be announced</dd>
+        <dt>Venue</dt><dd id="pavo-venue">Loading…</dd>
         <dt>Time</dt><dd>5:00 PM to 8:30 PM</dd>
-        <dt>Passes</dt><dd>Not on sale yet</dd>
+        <dt>Passes</dt><dd id="pavo-availability">Loading…</dd>
       </dl>
-      <div class="acts"><button class="btn" type="button" id="open-rules">Entry rules</button></div>
+      <div class="barcode" aria-hidden="true"></div>
+      <div class="stub"><span>Preview only, not an admission ticket</span><span>OOPS! 001</span></div>
+      <div class="acts"><button class="btn" type="button" id="view-passes" hidden>View passes ↗</button><button class="btn alt" type="button" id="open-rules">Entry rules</button></div>
     </article>
     <article class="tile s2" style="border-style:dashed;background:transparent">
       <span class="lab" style="color:var(--mute)">In the works</span>
@@ -189,15 +256,30 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;padding:2rem 0 0}
   <div class="vibes" id="vibe-grid"></div>
 </section>
 
+<section class="screen" id="play" aria-label="Explore OOPS features">
+<h1 class="title">The good stuff.</h1>
+<div class="feature-grid">
+<article class="feature-card span2"><div class="feature-top"><h2>OOPS! Stories</h2><span id="story-number" class="lab"></span></div><div id="story-panel" class="story-panel" tabindex="0"><h3 id="story-title"></h3><p id="story-copy"></p><a id="story-link" class="btn alt" href="#events">Open</a></div><div class="feature-actions"><button class="btn alt" id="story-prev" type="button">← Previous</button><button class="btn" id="story-next" type="button">Next →</button></div></article>
+<article class="feature-card"><h2>The Vault.</h2><p id="vault-info">Unlock a teaser. What does WYA stand for?</p><div class="feature-actions" id="vault-choices"><button class="btn alt" data-answer="wrong">What's Your Angle?</button><button class="btn alt" data-answer="correct">Where You At?</button><button class="btn alt" data-answer="wrong">We're Your Audience</button></div><p id="vault-result" role="status"></p></article>
+<article class="feature-card"><h2>OOPS! Pulse.</h2><p>Pick the sound you'd like at the next event.</p><div class="feature-actions" id="pulse-options"><button class="btn alt" data-mood="House">House</button><button class="btn alt" data-mood="Bollywood">Bollywood</button><button class="btn alt" data-mood="Hip-hop">Hip-hop</button><button class="btn alt" data-mood="Indie">Indie</button></div><p id="pulse-result" role="status">Your preference is saved only on this device.</p><button class="btn alt" id="send-vote" type="button">Share preference with OOPS!</button></article>
+<article class="feature-card span2"><h2>OOPS! Arcade.</h2><p>Reaction test. Tap only when the signal changes to GO.</p><button class="reaction" id="reaction" type="button">Start test</button><p id="reaction-result" role="status">No score yet.</p><p class="mini-note">Just for fun. No stakes or prizes.</p><div class="feature-actions"><button class="btn alt" id="reaction-reset" type="button">Reset test</button></div></article>
+<article class="feature-card"><h2>What's your vibe?</h2><p id="quiz-question"></p><div id="quiz-answers" class="feature-actions"></div><p id="quiz-result" role="status"></p><button type="button" class="btn alt" id="quiz-reset">Start again</button></article>
+<article class="feature-card"><h2>Music trivia.</h2><p id="trivia-question"></p><div id="trivia-answers" class="feature-actions"></div><p id="trivia-result" role="status"></p><button class="btn alt" id="trivia-next" type="button">Next question</button></article>
+<article class="feature-card span2"><h2>OOPS! FM.</h2><p>Pick a mood for your own listening queue.</p><div class="feature-actions" id="fm-options"><button class="btn alt" data-fm="house">House</button><button class="btn alt" data-fm="chill">Chill</button><button class="btn alt" data-fm="dance">Dance</button></div><ol id="fm-tracklist" class="tracklist"></ol><p class="mini-note">Track suggestions, not streaming audio.</p></article>
+<article class="feature-card span2"><h2>OOPS! Passport.</h2><p>Collect community discovery stamps by exploring features on this device. These are not event attendance or admission credentials.</p><div id="stamp-list" class="stamp-list"></div><button type="button" class="btn" id="download-card">Download my discovery card ↗</button><p id="card-status" role="status"></p></article>
+<article class="feature-card"><h2>OOPS! Archive.</h2><p>Our event memories and campaign artwork.</p><a href="#archive" class="btn alt">Open archive ↗</a></article>
+<article class="feature-card"><h2>Install OOPS!</h2><p>Keep the experience on your home screen.</p><button class="btn" id="install-app" type="button">Add to Home Screen</button><p id="install-status" role="status"></p></article>
+</div></section>
+<section class="screen" id="archive" aria-label="Archive"><h1 class="title">The archive.</h1><div class="feature-card"><h2>Event memories.</h2><p id="archive-empty">Real event photos, clips and verified guest quotes will appear here when published.</p><div id="gallery" class="gallery"></div><div id="quotes" class="quotes"></div></div><div class="feature-card archive-campaign"><img src="/concert-hero.webp" loading="lazy" alt="Illustrated OOPS! music campaign artwork"><h2>OOPS! campaign artwork.</h2><p>Brand illustration, not a photograph of an actual event.</p></div><a class="btn alt" href="#play">Back to features</a></section>
 <section class="screen" id="contact" aria-label="Contact">
   <h1 class="title">Got a plan?<br>Spill it.</h1>
-  <form id="contact-form" action="#" method="post">
+  <form id="contact-form" action="https://formspree.io/f/mzeryzke" method="post">
     <div class="row">
       <label>Your name<input name="name" required autocomplete="name"></label>
       <label>Email<input type="email" name="email" required autocomplete="email"></label>
     </div>
     <label>What's on your mind?
-      <select name="topic" id="topic" required>
+      <select name="category" id="topic" required>
         <option value="">Choose one</option>
         <option>Organise an event</option><option>Brand collaboration</option>
         <option>Artist / DJ collaboration</option><option>Sponsorship</option><option>Something else</option>
@@ -218,7 +300,10 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;padding:2rem 0 0}
   <a href="#events"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Events</a>
   <a href="#vibes"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>Vibes</a>
   <a href="#contact"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Contact</a>
+  <a href="#play"><svg viewBox="0 0 24 24"><path d="M3 8h18v8H3zM7 10v4m-2-2h4m7-1h.01m2 2h.01"/></svg>Play</a>
 </nav>
+
+<dialog class="lb" id="lightbox" aria-label="Media viewer"><div id="lb-body"></div><div class="acts"><button class="btn alt" type="button" id="lb-close">Close</button></div></dialog>
 
 <dialog id="sheet" aria-labelledby="sheet-h">
   <div id="sheet-body"></div>
@@ -251,14 +336,14 @@ const vibes=[
 ];
 
 /* screens (hash routing, old anchors still work) */
-const alias={'about':'home','reach-out':'contact','what-we-do':'vibes','pavo':'events'};
-const screens=['home','events','vibes','contact'];
+const alias={'about':'home','reach-out':'contact','what-we-do':'vibes','pavo':'events','gallery':'archive','photos':'archive','moments':'archive','passes':'events'};
+const screens=['home','events','vibes','contact','play','archive'];
 function route(){
   let h=location.hash.slice(1)||'home'; h=alias[h]||h;
   if(!screens.includes(h))h='home';
   screens.forEach(id=>$('#'+id).classList.toggle('on',id===h));
-  document.querySelectorAll('.dock a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+h)||a.removeAttribute('aria-current'));
-  document.querySelectorAll('.dock a').forEach(a=>{if(a.hash==='#'+h)a.setAttribute('aria-current','page')});
+  document.querySelectorAll('.dock a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+(h==='archive'?'play':h))||a.removeAttribute('aria-current'));
+  document.querySelectorAll('.dock a').forEach(a=>{if(a.hash==='#'+(h==='archive'?'play':h))a.setAttribute('aria-current','page')});
   scrollTo(0,0);
 }
 addEventListener('hashchange',route);route();
@@ -287,14 +372,111 @@ let last=-1;
 $('#shuffle').onclick=()=>{let i;do{i=Math.floor(Math.random()*vibes.length)}while(i===last);last=i;
   $('#shuffle-out').textContent=vibes[i][0];$('#shuffle-txt').textContent=vibes[i][1]};
 
-/* countdown to PAVO */
-const d=Math.ceil((new Date(2026,11,22)-new Date().setHours(0,0,0,0))/864e5);
-if(d>1){$('#days').textContent=d;$('#days-lab').textContent='days to go';$('#status').textContent='PAVO in '+d+' days'}
-else if(d===1){$('#days').textContent='1';$('#days-lab').textContent='day to go';$('#status').textContent='PAVO tomorrow'}
-else if(d===0){$('#days').textContent='Today';$('#days-lab').textContent='22 December';$('#status').textContent='PAVO is today'}
 
-/* TODO: connect to your existing form handler (endpoint, Formspree, Worker, etc.) */
-$('#contact-form').addEventListener('submit',e=>{e.preventDefault();$('#sent').hidden=false});
+/* logo shouts */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#shout').onclick=()=>{
+  if(still)return;
+  const b=$('#shout'),tile=b.closest('.hero'),r=b.getBoundingClientRect(),t=tile.getBoundingClientRect();
+  const w=['OOPS!','WYA?','!!','✺','OOPS!','WYA?','!','✺','OOPS!','!!'],c=['#e6d6ea','#ff5cd2','#a848d8'];
+  w.forEach((txt,i)=>{
+    const e=document.createElement('span');e.className='burst';e.textContent=txt;e.style.color=c[i%3];
+    e.style.left=(r.left-t.left+r.width/2)+'px';e.style.top=(r.top-t.top+r.height/2)+'px';tile.append(e);
+    const a=i/w.length*Math.PI*2+Math.random()*.5,d=80+Math.random()*110,rot=Math.random()*50-25;
+    e.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},
+      {transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px)) scale(1.3) rotate(${rot}deg)`,opacity:0}],
+      {duration:900,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>e.remove();
+  });
+};
+
+
+/* ===== EDIT ME: your photos, videos and testimonials =====
+   Put files in a /media/ folder in your repo. type: 'photo' or 'video'.
+   Leave src empty to show a placeholder tile.
+   size: '' (normal), 'tall' or 'wide'. Videos can have a poster image. */
+const MEDIA=[]; // Add approved actual event media here.
+/* text, name, event. Set sample:false (or remove it) once the quote is real. */
+const TESTIMONIALS=[]; // Add genuine approved guest quotes here.
+
+const lb=$('#lightbox'),lbBody=$('#lb-body');
+function closeLb(){lb.close();lbBody.replaceChildren()}
+$('#lb-close').onclick=closeLb;
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+lb.addEventListener('close',()=>lbBody.replaceChildren());
+const watch=typeof IntersectionObserver==='function'?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;e.isIntersecting&&!still?v.play().catch(()=>{}):v.pause()}),{threshold:.4}):{observe(){}};
+MEDIA.filter(m=>m.src).forEach(m=>{
+  const b=document.createElement('button');b.type='button';b.className='m '+(m.size||'');b.setAttribute('aria-label',m.alt||'Open');
+  if(!m.src){
+    b.classList.add('ph');b.disabled=true;b.style.cursor='default';
+    const d=document.createElement('div');d.textContent=m.type==='video'?'Your clip here':'Your photo here';
+    const sm=document.createElement('small');sm.textContent='Add it in index.html';d.append(sm);b.append(d);
+  }else if(m.type==='video'){
+    const v=document.createElement('video');v.src=m.src;v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';if(m.poster)v.poster=m.poster;
+    const p=document.createElement('span');p.className='play';p.textContent='▶';p.setAttribute('aria-hidden','true');
+    b.append(v,p);watch.observe(v);
+    b.onclick=()=>{const f=document.createElement('video');f.src=m.src;f.controls=true;f.autoplay=true;f.playsInline=true;lbBody.replaceChildren(f);lb.showModal()};
+  }else{
+    const i=document.createElement('img');i.src=m.src;i.alt=m.alt||'';i.loading='lazy';b.append(i);
+    b.onclick=()=>{const f=document.createElement('img');f.src=m.src;f.alt=m.alt||'';lbBody.replaceChildren(f);lb.showModal()};
+  }
+  $('#gallery').append(b);
+});
+TESTIMONIALS.filter(t=>!t.sample).forEach(t=>{
+  const f=document.createElement('figure');f.className='q';
+  const q=document.createElement('blockquote');q.textContent='\u201C'+t.text+'\u201D';
+  const c=document.createElement('figcaption');const n=document.createElement('span');n.textContent=t.name+' · '+t.event;c.append(n);
+  if(t.sample){const g=document.createElement('span');g.className='badge';g.textContent='Sample';c.append(g)}
+  f.append(q,c);$('#quotes').append(f);
+});
+
+/* cursor trail (mouse devices only) */
+if(matchMedia('(pointer:fine)').matches&&!still){
+  let last=0,lx=-99,ly=-99;
+  addEventListener('pointermove',e=>{
+    const n=performance.now();if(n-last<40)return;
+    const dx=e.clientX-lx,dy=e.clientY-ly;if(dx*dx+dy*dy<300)return;
+    last=n;lx=e.clientX;ly=e.clientY;
+    const i=new Image();i.src='/favicon.png';i.alt='';i.className='trail';
+    i.style.left=e.clientX+'px';i.style.top=e.clientY+'px';document.body.append(i);
+    const r=Math.random()*60-30;
+    i.animate([{transform:`translate(-50%,-50%) rotate(${r}deg) scale(1)`,opacity:.95},
+      {transform:`translate(-50%,-30%) rotate(${r+50}deg) scale(.15)`,opacity:0}],
+      {duration:750,easing:'ease-out'}).onfinish=()=>i.remove();
+  });
+}
+
+/* Enquiries: use the existing real endpoint. */
+$('#contact-form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button[type=submit]'),s=$('#sent');if(b.disabled)return;b.disabled=true;s.hidden=false;s.textContent='Sending…';try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw Error();s.textContent='Sent. Thanks for reaching out!';f.reset()}catch{s.textContent='Unable to send. Please try again or email us.'}finally{b.disabled=false}});
 </script>
-</body>
+<script>
+(()=>{const q=id=>document.getElementById(id);let data={};try{data=JSON.parse(localStorage.getItem('oops-discovery-v1')||'{}')||{}}catch{};if(!data.stamps||typeof data.stamps!=='object')data.stamps={};const save=()=>{try{localStorage.setItem('oops-discovery-v1',JSON.stringify(data))}catch{}};const stamps=[['story','✦','Story explorer'],['vault','◇','Vault unlocked'],['pulse','♫','Pulse vote'],['arcade','⚡','Reaction test'],['quiz','✳','Vibe quiz'],['trivia','♪','Music trivia'],['fm','◉','FM explorer']];const renderStamps=()=>{q('stamp-list').replaceChildren(...stamps.map(([k,icon,label])=>{const d=document.createElement('div');d.className='stamp'+(data.stamps[k]?' earned':'');const i=document.createElement('strong');i.textContent=icon;const s=document.createElement('span');s.textContent=label+(data.stamps[k]?' · Earned':' · Locked');d.append(i,s);return d}))};const earn=k=>{data.stamps[k]=true;save();renderStamps()};renderStamps();
+let si=0;const stories=[['Find your next plan','Explore published events and check pass availability.','#events','Browse events'],['Pick a vibe','Find the kind of experience you want to create.','#vibes','Explore experiences'],['Behind the OOPS!','Follow our official Instagram for announcements and actual event media.','https://www.instagram.com/oopswya/','Follow OOPS!']];function story(){const [t,p,l,b]=stories[si];q('story-title').textContent=t;q('story-copy').textContent=p;q('story-link').href=l;q('story-link').textContent=b;q('story-number').textContent=(si+1)+' / '+stories.length;q('story-prev').disabled=si===0;q('story-next').disabled=si===stories.length-1;if(si===stories.length-1)earn('story')}function step(v){si=Math.max(0,Math.min(stories.length-1,si+v));story()}q('story-prev').onclick=()=>step(-1);q('story-next').onclick=()=>step(1);let touch=null;q('story-panel').addEventListener('touchstart',e=>{touch=e.changedTouches[0].clientX},{passive:true});q('story-panel').addEventListener('touchend',e=>{if(touch!==null){const dx=e.changedTouches[0].clientX-touch;if(Math.abs(dx)>45)step(dx<0?1:-1)}touch=null},{passive:true});q('story-panel').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});story();
+const showVault=()=>{q('vault-result').textContent='Unlocked: the next OOPS! experience is in development. Follow @oopswya for the official reveal.';q('vault-choices').hidden=true};if(data.stamps.vault)showVault();q('vault-choices').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.answer==='correct'){earn('vault');showVault()}else q('vault-result').textContent='Not quite. Try again.'});
+function pulse(){q('pulse-options').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(data.mood===b.dataset.mood)));q('pulse-result').textContent=data.mood?'Saved on this device: '+data.mood+'. Submit it using Share preference if you want OOPS! to receive it.':'Your preference is saved only on this device.';q('send-vote').disabled=!data.mood}q('pulse-options').querySelectorAll('button').forEach(b=>b.onclick=()=>{data.mood=b.dataset.mood;earn('pulse');pulse()});q('send-vote').onclick=()=>{q('topic').value='Something else';q('msg').value='My OOPS! Pulse preference: '+data.mood;location.hash='contact'};pulse();
+let rs='idle',timer=0,started=0;const rb=q('reaction');function reset(text='Start test'){clearTimeout(timer);rs='idle';rb.dataset.state='idle';rb.textContent=text}rb.onclick=()=>{if(rs==='idle'){rs='waiting';rb.dataset.state='waiting';rb.textContent='Wait for GO…';q('reaction-result').textContent='Wait until the signal changes.';timer=setTimeout(()=>{rs='go';rb.dataset.state='go';rb.textContent='GO — tap now!';started=performance.now()},1200+Math.random()*2500)}else if(rs==='waiting'){reset('Try again');q('reaction-result').textContent='Too early! Wait for GO.'}else{const ms=Math.round(performance.now()-started);if(ms>0&&ms<60000){data.best=typeof data.best==='number'?Math.min(ms,data.best):ms;earn('arcade');q('reaction-result').textContent=ms+' ms · Personal best: '+data.best+' ms'}reset('Play again')}};q('reaction-reset').onclick=()=>{reset();q('reaction-result').textContent='Test reset.'};document.addEventListener('visibilitychange',()=>{if(document.hidden&&rs!=='idle')reset()});window.addEventListener('hashchange',()=>{if(rs!=='idle')reset()});if(data.best)q('reaction-result').textContent='Personal best: '+data.best+' ms';
+const qs=[['Pick your perfect evening.',['Dance floor','Live concert','Small gathering']],['Pick a soundtrack.',['Electronic beats','Band or vocals','Chill tracks']],['What matters most?',['Big energy','The performance','Good company']]];let qi=0,score=[0,0,0];const personas=['Dance floor enthusiast','Live-music lover','Intimate-gathering fan'];function quiz(){q('quiz-answers').replaceChildren();if(qi===qs.length){const i=score.indexOf(Math.max(...score));q('quiz-question').textContent='Your vibe';q('quiz-result').textContent=personas[i];data.vibe=personas[i];earn('quiz');return}q('quiz-question').textContent=qs[qi][0];q('quiz-result').textContent='Question '+(qi+1)+' / '+qs.length;qs[qi][1].forEach((a,i)=>{const b=document.createElement('button');b.className='btn alt';b.type='button';b.textContent=a;b.onclick=()=>{score[i]++;qi++;quiz()};q('quiz-answers').append(b)})}q('quiz-reset').onclick=()=>{qi=0;score=[0,0,0];quiz()};quiz();
+const trivia=[['What does BPM measure?',['Volume','Beats per minute','Track length'],1],['Which instrument commonly has six strings?',['Trumpet','Guitar','Flute'],1],['What is a DJ transition?',['Moving between tracks','Changing the venue','Changing the lighting'],0],['Which term describes the speed of music?',['Tempo','Pitch','Harmony'],0]];let ti=0,answered=false;function tr(){answered=false;q('trivia-question').textContent=trivia[ti][0];q('trivia-result').textContent='';q('trivia-next').disabled=true;q('trivia-answers').replaceChildren();trivia[ti][1].forEach((a,i)=>{const b=document.createElement('button');b.className='btn alt';b.type='button';b.textContent=a;b.onclick=()=>{if(answered)return;answered=true;const correct=i===trivia[ti][2];q('trivia-result').textContent=correct?'Correct!':'Answer: '+trivia[ti][1][trivia[ti][2]];q('trivia-answers').querySelectorAll('button').forEach(x=>x.disabled=true);q('trivia-next').disabled=false;if(correct)earn('trivia')};q('trivia-answers').append(b)})}q('trivia-next').onclick=()=>{ti=(ti+1)%trivia.length;tr()};tr();
+const fm={house:['Music Sounds Better With You — Stardust','One More Time — Daft Punk','Around the World — Daft Punk'],chill:['A Walk — Tycho','Awake — Tycho','Weightless — Marconi Union'],dance:['Dancing Queen — ABBA','September — Earth, Wind & Fire','I Feel It Coming — The Weeknd']};function showFM(m){q('fm-tracklist').replaceChildren(...fm[m].map(x=>{const li=document.createElement('li');li.textContent=x;return li}));q('fm-options').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.fm===m)))}q('fm-options').querySelectorAll('button').forEach(x=>x.onclick=()=>{showFM(x.dataset.fm);earn('fm')});showFM('house');
+q('download-card').onclick=()=>{try{const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const ctx=cv.getContext('2d');ctx.fillStyle='#101014';ctx.fillRect(0,0,1080,1350);ctx.strokeStyle='#999';ctx.lineWidth=3;ctx.strokeRect(50,50,980,1250);ctx.fillStyle='#f5f5f3';ctx.font='bold 110px Arial';ctx.fillText('OOPS!',90,200);ctx.font='bold 55px Arial';ctx.fillText('DISCOVERY CARD',90,305);ctx.font='32px Arial';ctx.fillStyle='#c5c5c5';ctx.fillText('Web experience · Not an admission ticket',90,375);ctx.fillStyle='#f5f5f3';ctx.font='36px Arial';const earned=stamps.filter(([k])=>data.stamps[k]);earned.forEach(([, ,label],i)=>ctx.fillText('• '+label,100,480+i*75));if(!earned.length)ctx.fillText('Your journey starts here.',100,480);ctx.fillStyle='#bdbdbd';ctx.font='30px Arial';ctx.fillText('oopswya.in',90,1190);cv.toBlob(blob=>{if(!blob){q('card-status').textContent='Image unavailable.';return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='oops-discovery-card.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);q('card-status').textContent='Discovery card created.'},'image/png')}catch{q('card-status').textContent='Could not create card on this browser.'}};
+let prompt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e});q('install-app').onclick=async()=>{if(prompt){try{await prompt.prompt();const result=await prompt.userChoice;q('install-status').textContent=result.outcome==='accepted'?'Install requested.':'Installation dismissed.'}catch{q('install-status').textContent='Open your browser’s menu and select Add to Home Screen.'}prompt=null}else q('install-status').textContent=matchMedia('(display-mode: standalone)').matches?'Already running in app mode.':'Open the browser menu or Share menu and choose Add to Home Screen / Install App.'};addEventListener('appinstalled',()=>{q('install-status').textContent='App installed.'});if('serviceWorker' in navigator)navigator.serviceWorker.register('/oops-sw.js').catch(()=>{});
+})();
+</script><script type="module">
+const endpoint="https://wsirmtnvjrjsvtsrxzyd.supabase.co/rest/v1/",apiKey="sb_publishable_QCwFzz4Oy2CLGFbcLmIzmw_R7iO7eWB";
+const bookingDestinations={
+ individual:'https://rzp.io/rzp/V8JxPZu',
+ outsider:'https://rzp.io/rzp/3m6TojE2'
+};
+const $=id=>document.getElementById(id),event=$('pavo-event'),pbtn=$('view-passes');let current=null,passes=[];
+const get=async(path)=>{const r=await fetch(endpoint+path,{headers:{apikey:apiKey},cache:'no-store'});if(!r.ok)throw Error('Event update unavailable');return r.json()};
+const when=d=>new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(d));
+const money=v=>Number(v).toLocaleString('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+const element=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
+const countdown=date=>{const now=new Date(),parts=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d),utc=d=>{const p=parts(d);return Date.UTC(+p.find(x=>x.type==='year').value,+p.find(x=>x.type==='month').value-1,+p.find(x=>x.type==='day').value)};let days=Math.round((utc(new Date(date))-utc(now))/864e5);$('days').textContent=days>0?String(days):days===0?'Today':'—';$('days-lab').textContent=days>1?'days to go':days===1?'day to go':days===0?'Event day':'Event date passed';$('status').textContent=days>0?'PAVO · '+days+' day'+(days===1?'':'s'):days===0?'PAVO is today':'Event updates'};
+const destination=t=>{const s=String(t.name||'').toLowerCase();return s.includes('individual')?bookingDestinations.individual:s.includes('outsider')?bookingDestinations.outsider:null};
+function passList(){const f=document.createDocumentFragment(),h=element('h2','Choose your pass');h.id='sheet-h';f.append(h,element('p',current?.name||'PAVO'));passes.forEach(t=>{const row=element('div',null,'pass-choice'),name=element('div');name.append(element('strong',t.name),element('p',money(t.price)));const url=destination(t);if(url){const a=element('a','Continue ↗','btn');a.href=url;a.target='_blank';a.rel='noopener noreferrer';row.append(name,a)}else row.append(name,element('p','Pass link unavailable'));f.append(row)});const close=element('button','Close','btn alt');close.type='button';close.dataset.close='';f.append(close);$('sheet-body').replaceChildren(f)}
+pbtn.onclick=()=>{if(!current||current.status!=='published'||current.sales_status!=='open'||!passes.length)return;const f=$('rules-t').content.cloneNode(true),old=f.querySelector('.acts');old.remove();const label=element('label',null,'entry-check'),check=element('input');check.type='checkbox';label.append(check,element('span','I have read and understood the entry terms and conditions.'));const go=element('button','Continue to passes','btn');go.type='button';go.disabled=true;check.onchange=()=>go.disabled=!check.checked;go.onclick=()=>{if(current&&current.status==='published'&&current.sales_status==='open'&&passes.length)passList();else $('sheet').close()};const close=element('button','Cancel','btn alt');close.type='button';close.dataset.close='';const acts=element('div',null,'acts');acts.append(go,close);f.append(label,acts);$('sheet-body').replaceChildren(f);$('sheet').showModal()};
+const others=element('div',null,'bento');others.id='live-more';$('events').append(others);
+function unavailable(message){current=null;passes=[];event.hidden=true;pbtn.hidden=true;others.replaceChildren();$('event-status').textContent=message;$('home-event-name').textContent='Discover events.';$('days').textContent='—';$('days-lab').textContent='Event updates';$('status').textContent='Event updates'}
+async function refresh(){try{const es=await get('events?select=id,name,description,venue,event_date,poster_url,status,sales_status&status=in.(published,sold_out)&order=event_date.asc');const p=es.find(e=>/^pavo\b/i.test(e.name));let types=[];if(p&&p.status==='published'&&p.sales_status==='open'){try{types=await get('ticket_types?select=event_id,name,price&active=eq.true')}catch{types=[]}}current=p||null;passes=types.filter(t=>t.event_id===p?.id);event.hidden=!p;pbtn.hidden=!(p?.status==='published'&&p?.sales_status==='open'&&passes.length);$('event-status').textContent=es.length?'':'No published events right now.';if(p){$('pavo-date').textContent=when(p.event_date);$('pavo-description').textContent=p.description||'An alcohol-free student farewell experience.';$('pavo-venue').textContent=p.venue||'To be announced';$('pavo-availability').textContent=p.status==='sold_out'?'Sold out':p.sales_status==='paused'?'Sales paused':p.sales_status==='open'?(passes.length?passes.map(t=>t.name+' — '+money(t.price)).join(' / '):'Availability temporarily unavailable'):'Passes dropping soon';$('home-event-name').textContent=p.name;countdown(p.event_date);if(p.poster_url){try{const u=new URL(p.poster_url,location.origin);if(u.protocol==='https:'){event.style.backgroundImage='linear-gradient(#0b0712c7,#0b0712e6),url('+JSON.stringify(u.href)+')';event.style.backgroundSize='cover';event.style.backgroundPosition='center'}}catch{}}}else{$('home-event-name').textContent='Discover events.';$('days').textContent='—';$('days-lab').textContent='Event updates';$('status').textContent='Event updates'}others.replaceChildren();es.filter(e=>e!==p).forEach(e=>{const a=element('article',null,'tile s3');a.append(element('span',when(e.event_date),'tag'),element('h2',e.name),element('p',e.description||''),element('p',e.venue||'Venue to be announced'));others.append(a)})}catch{unavailable('Event updates are temporarily unavailable. Please check back.')}}refresh();setInterval(refresh,60000);addEventListener('pageshow',e=>{if(e.persisted)refresh()});
+</script></body>
 </html>
