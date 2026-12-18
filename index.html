@@ -262,6 +262,18 @@ body.intro-open{overflow:hidden}
 #oops-intro.showtime .intro-brand{opacity:0;transition:opacity .16s ease}
 @media(max-width:860px){.hero.media-hero .stage-media{width:100%;object-position:center 68%;opacity:.7}.hero.media-hero:before{background:linear-gradient(90deg,#080808c9,#08080860 65%,#08080820),linear-gradient(0deg,#080808cc,transparent 60%)}}
 @media(max-width:480px){.hero.media-hero{min-height:21rem;padding-bottom:2.9rem}.shuffle-media{min-height:13rem}.shuffle-media h2,.shuffle-media p{max-width:61%}}
+</style><style id="moments-refresh">
+.tile.hero.clean-hero{background:radial-gradient(ellipse at 90% 12%,#343434 0%,#171717 31%,#0a0a0a 76%);border-color:#333;min-height:24rem}
+.hero.clean-hero h1{background:linear-gradient(180deg,#fff,#d6d6d6 65%,#a5a5a5);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero.clean-hero p{color:#ddd}.hero.clean-hero .sticker{background:#eee;color:#111}
+#moments .moments-note{color:var(--mute);font-size:.8rem;margin:-.55rem 0 1rem}
+#gallery{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;gap:.8rem}
+#gallery .m{grid-row:auto;grid-column:auto;aspect-ratio:3/4;min-width:0;border-radius:18px;text-align:left;background:#101010;isolation:isolate}
+#gallery .m:hover{transform:translateY(-3px)}
+#gallery .m::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,#080808d9,transparent);pointer-events:none;z-index:1}
+#gallery .play{top:.65rem;right:.65rem;bottom:auto;left:auto;z-index:2;border:1px solid #fff5}
+#gallery .moment-label{position:absolute;bottom:.7rem;left:.65rem;right:.65rem;z-index:2;font:700 clamp(.76rem,1.7vw,.94rem) var(--body);color:#fff;text-shadow:0 1px 6px #000}
+@media(max-width:700px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}#gallery .m{border-radius:14px}.tile.hero.clean-hero{min-height:21rem}}
 </style></head>
 <body>
 <dialog id="oops-intro" aria-label="OOPS! welcome animation"><div class="intro-stage" aria-hidden="true"><video id="intro-video" muted playsinline preload="none" aria-hidden="true"></video><img class="intro-showtime" src="/oops-showtime.webp" alt="" width="736" height="1308"></div><div class="intro-brand"><strong>OOPS!</strong><span>Where you at?</span></div><button type="button" class="intro-skip" autofocus>Skip intro</button><div class="intro-progress" aria-hidden="true"></div></dialog>
@@ -276,7 +288,7 @@ body.intro-open{overflow:hidden}
 <section class="screen" id="home" aria-label="Home">
   <div class="ticker" aria-hidden="true"><div class="track"><span>WHERE YOU AT?</span><span class="star" aria-hidden="true">✺</span><span>OOPS!</span><span class="star" aria-hidden="true">✺</span><span>NOT YOUR USUAL PLANS</span><span class="star" aria-hidden="true">✺</span><span>OOPS! EVENTS</span><span class="star" aria-hidden="true">✺</span><span>DELHI NCR</span><span class="star" aria-hidden="true">✺</span><span>WHERE YOU AT?</span><span class="star" aria-hidden="true">✺</span><span>OOPS!</span><span class="star" aria-hidden="true">✺</span><span>NOT YOUR USUAL PLANS</span><span class="star" aria-hidden="true">✺</span><span>OOPS! EVENTS</span><span class="star" aria-hidden="true">✺</span><span>DELHI NCR</span><span class="star" aria-hidden="true">✺</span></div></div>
   <div class="bento">
-    <div class="tile hero media-hero s4 r2"><video class="stage-media" muted playsinline loop preload="none" aria-hidden="true" data-ambient="/oops-stage.mp4" data-label="concert animation"></video><button type="button" class="ambient-toggle" aria-label="Play concert animation">▶</button>
+    <div class="tile hero clean-hero s4 r2">
       <button class="logo-btn" type="button" id="shout" aria-label="Make the logo shout"><img src="/favicon.png" alt="" width="132" height="132"></button>
       <span class="hint" aria-hidden="true">tap it</span>
       <div><span class="sticker">wya?</span>
@@ -315,8 +327,8 @@ body.intro-open{overflow:hidden}
     </a>
   </div>
   <div id="moments" aria-labelledby="moments-title">
-    <h2 class="sub" id="moments-title">Moments.</h2>
-    <div class="gallery" id="gallery" aria-label="Event photos and videos"></div>
+    <h2 class="sub" id="moments-title">Moments.</h2><p class="moments-note">Curated concert footage and illustrative photos.</p>
+    <div class="gallery" id="gallery" aria-label="Curated music photos and videos"></div>
     <div class="gallery gallery-empty" id="gallery-empty" aria-label="Gallery availability">
       <div class="m ph tall"><div>Event photos<small>Coming soon</small></div></div>
       <div class="m ph"><div>Event clips<small>Coming soon</small></div></div>
@@ -497,7 +509,12 @@ $('#shout').onclick=()=>{
    Put files in a /media/ folder in your repo. type: 'photo' or 'video'.
    Leave src empty to show a placeholder tile.
    size: '' (normal), 'tall' or 'wide'. Videos can have a poster image. */
-const MEDIA=[]; // Add approved actual event media here.
+const MEDIA=[
+ {type:'photo',src:'/moments-dj.webp',alt:'Illustrative photograph of a DJ mixing desk',label:'Behind the sound'},
+ {type:'video',src:'/oops-stage.mp4',poster:'/moments-concert-poster.webp',alt:'Concert stage and lighting clip',label:'Live energy'},
+ {type:'photo',src:'/moments-crowd.webp',alt:'Illustrative photograph of a concert audience',label:'The crowd'},
+ {type:'video',src:'/oops-lights.mp4',poster:'/moments-lights-poster.webp',alt:'Stage lighting and disco ball clip',label:'Light show'}
+];
 /* text, name, event. Set sample:false (or remove it) once the quote is real. */
 const TESTIMONIALS=[]; // Add genuine approved guest quotes here.
 
@@ -514,14 +531,15 @@ MEDIA.filter(m=>m.src).forEach(m=>{
     const d=document.createElement('div');d.textContent=m.type==='video'?'Your clip here':'Your photo here';
     const sm=document.createElement('small');sm.textContent='Add it in index.html';d.append(sm);b.append(d);
   }else if(m.type==='video'){
-    const v=document.createElement('video');v.src=m.src;v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';if(m.poster)v.poster=m.poster;
+    const v=document.createElement('img');v.src=m.poster;v.alt='';v.loading='lazy';
     const p=document.createElement('span');p.className='play';p.textContent='▶';p.setAttribute('aria-hidden','true');
-    b.append(v,p);watch.observe(v);
-    b.onclick=()=>{const f=document.createElement('video');f.src=m.src;f.controls=true;f.autoplay=true;f.playsInline=true;lbBody.replaceChildren(f);lb.showModal()};
+    b.append(v,p);
+    b.onclick=()=>{const f=document.createElement('video');f.src=m.src;f.controls=true;f.muted=true;f.autoplay=true;f.playsInline=true;lbBody.replaceChildren(f);lb.showModal()};
   }else{
     const i=document.createElement('img');i.src=m.src;i.alt=m.alt||'';i.loading='lazy';b.append(i);
     b.onclick=()=>{const f=document.createElement('img');f.src=m.src;f.alt=m.alt||'';lbBody.replaceChildren(f);lb.showModal()};
   }
+  if(m.label){const l=document.createElement('span');l.className='moment-label';l.textContent=m.label;b.append(l)}
   $('#gallery').append(b);
 });
 TESTIMONIALS.filter(t=>!t.sample).forEach(t=>{
