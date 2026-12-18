@@ -210,8 +210,35 @@ html,body{overflow-x:clip}
 #event-list .catalogue-card .listing-body h2{color:#fff;font-size:clamp(.95rem,1.7vw,1.18rem);font-weight:800;letter-spacing:-.025em;line-height:1.12;text-shadow:0 1px 5px #000;max-width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #event-list .catalogue-card .catalogue-venue{color:#e0dce5;font-size:.74rem;line-height:1.3;font-weight:600;text-shadow:0 1px 5px #000;max-width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:700px){#event-list .catalogue-card .listing-body{padding:26px 9px 10px!important}#event-list .catalogue-card .listing-body h2{font-size:clamp(.88rem,4.3vw,1.06rem)}#event-list .catalogue-card .catalogue-venue{font-size:clamp(.65rem,3.1vw,.76rem)}}
+</style><style id="on-air-video">
+#oops-intro{position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;overflow:hidden;background:#050505;color:white;animation:none}
+#oops-intro[open]{display:grid;place-items:center;opacity:1;transition:opacity .35s ease}
+#oops-intro.leaving{opacity:0;pointer-events:none}
+#oops-intro::backdrop{background:#050505}
+.intro-stage{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#25222a,#050505 74%)}
+.intro-stage video{position:absolute;inset:0;margin:auto;width:100%;max-width:calc(100dvh * .7);height:100%;object-fit:cover;opacity:.78}
+.intro-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050505 0%,transparent 27%,transparent 73%,#050505 100%),linear-gradient(0deg,#050505b0,transparent 50%,#05050566);pointer-events:none}
+.intro-brand{position:relative;z-index:1;text-align:center;text-shadow:0 3px 28px #000}
+.intro-brand strong{display:block;font:800 clamp(4.8rem,16vw,10rem)/.82 var(--display);letter-spacing:-.095em}
+.intro-brand span{display:block;font:700 .78rem var(--body);letter-spacing:.22em;margin-top:1.4rem;text-transform:uppercase}
+.intro-skip{position:absolute;z-index:3;top:calc(1rem + env(safe-area-inset-top,0px));right:1rem;background:#121212b0;color:white;border:1px solid #ffffff65;border-radius:999px;padding:.75rem 1.1rem;font:700 .85rem var(--body);cursor:pointer}
+.intro-progress{position:absolute;z-index:2;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));width:min(7rem,35vw);height:2px;background:#ffffff55;border-radius:4px;overflow:hidden}
+.intro-progress::after{content:"";display:block;background:white;height:100%;transform-origin:left;animation:introFill 3s linear forwards}
+@keyframes introFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+body.intro-open{overflow:hidden}
+.tile.on-air{min-height:14rem;aspect-ratio:4/5;color:#fff;border-color:#454545;background:linear-gradient(135deg,#222,#050505);padding:1.1rem;isolation:isolate;justify-content:flex-end}
+.on-air video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.on-air::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000e 0%,#0005 40%,transparent 68%);z-index:-1;pointer-events:none}
+.on-air .air-copy{position:relative;padding-right:1.5rem}
+.on-air .air-copy h2{font-size:clamp(1.55rem,3vw,2.25rem);letter-spacing:-.055em}
+.on-air .air-copy p{font-size:.8rem;color:#ddd;margin-top:.35rem}
+.air-toggle{position:absolute;right:.7rem;top:.7rem;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#111b;border:1px solid #fff5;color:#fff;font:700 1rem var(--body);cursor:pointer;z-index:2}
+@media(max-width:860px){.tile.on-air{min-height:0;aspect-ratio:4/5}}
+@media(max-width:480px){#home-pavo,.tile.on-air{grid-column:span 1;min-width:0;aspect-ratio:4/5}#home-pavo{padding:.85rem;gap:.45rem}#home-pavo .big{font-size:2.75rem}#home-pavo h2{font-size:1.3rem;overflow-wrap:anywhere}#home-pavo .arrow{width:1.9rem;height:1.9rem}#home-pavo .tag,#home-pavo .lab{font-size:.72rem}.tile.on-air{padding:.85rem}.on-air .air-copy{padding-right:0}.on-air .air-copy h2{font-size:1.4rem}.on-air .air-copy p{font-size:.72rem}.intro-stage video{max-width:none}.intro-stage::after{background:linear-gradient(0deg,#050505b0,transparent 45%,#05050556)}}
+@media(prefers-reduced-motion:reduce){#oops-intro[open]{display:none}}
 </style></head>
 <body>
+<dialog id="oops-intro" aria-label="OOPS! welcome animation"><div class="intro-stage" aria-hidden="true"><video id="intro-video" muted playsinline preload="none" aria-hidden="true"></video></div><div class="intro-brand"><strong>OOPS!</strong><span>Where you at?</span></div><button type="button" class="intro-skip" autofocus>Skip intro</button><div class="intro-progress" aria-hidden="true"></div></dialog>
 <a class="vh" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="mark" href="#home" aria-label="OOPS! home"><img src="/favicon.png" alt="" width="38" height="38">OOPS!</a>
@@ -236,7 +263,12 @@ html,body{overflow-x:clip}
       <h2 id="home-event-name">Discover events.</h2>
       <span class="arrow" aria-hidden="true">↗</span>
     </a>
-    <div class="tile chrome s2">
+    <article class="tile on-air s2" aria-label="OOPS! On Air">
+      <video id="air-video" muted playsinline loop preload="none" aria-hidden="true"></video>
+      <div class="air-copy"><h2>ON AIR.</h2><p>The OOPS! energy.</p></div>
+      <button class="air-toggle" type="button" id="air-toggle" aria-label="Play animation">▶</button>
+    </article>
+    <div class="tile chrome s3">
       <span class="lab">Can't decide?</span>
       <div><h2 id="shuffle-out">Tap shuffle</h2><p id="shuffle-txt">We'll pick the vibe.</p></div>
       <div class="acts"><button class="btn" type="button" id="shuffle">Shuffle</button></div>
@@ -252,7 +284,7 @@ html,body{overflow-x:clip}
     <a class="tile dark s3" href="https://www.instagram.com/oopswya/" target="_blank" rel="noopener">
       <span class="lab">Follow along</span><h2>@oopswya</h2><span class="arrow" aria-hidden="true">↗</span>
     </a>
-    <a class="tile s3" href="#contact">
+    <a class="tile s6" href="#contact">
       <span class="lab" style="color:var(--mute)">Got a plan?</span><h2>Spill it.</h2><span class="arrow" style="background:var(--violet);color:#fff" aria-hidden="true">↗</span>
     </a>
   </div>
@@ -497,6 +529,20 @@ if(matchMedia('(pointer:fine)').matches&&!still){
 
 /* Enquiries: use the existing real endpoint. */
 $('#contact-form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button[type=submit]'),s=$('#sent');if(b.disabled)return;b.disabled=true;s.hidden=false;s.textContent='Sending…';try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw Error();s.textContent='Sent. Thanks for reaching out!';f.reset()}catch{s.textContent='Unable to send. Please try again or email us.'}finally{b.disabled=false}});
+</script>
+<script id="on-air-controller">
+(()=>{const src='/oops-on-air.mp4',intro=document.getElementById('oops-intro'),iv=document.getElementById('intro-video'),air=document.getElementById('air-video'),toggle=document.getElementById('air-toggle'),home=document.getElementById('home'),motion=matchMedia('(prefers-reduced-motion: reduce)');let visible=false,manualPause=motion.matches,opening=false,finishing=false,timer;
+const icon=()=>{toggle.textContent=air.paused?'▶':'Ⅱ';toggle.setAttribute('aria-label',air.paused?'Play animation':'Pause animation')};
+function sync(){if(visible&&home.classList.contains('on')&&!opening&&!manualPause&&!document.hidden){if(!air.hasAttribute('src'))air.src=src;air.muted=true;air.play().catch(icon)}else air.pause();icon()}
+air.addEventListener('play',icon);air.addEventListener('pause',icon);air.addEventListener('error',()=>{air.style.visibility='hidden';toggle.hidden=true});
+toggle.addEventListener('click',()=>{manualPause=!air.paused;sync()});
+if('IntersectionObserver'in window){new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.2}).observe(air.parentElement)}else{visible=true}
+addEventListener('hashchange',sync);document.addEventListener('visibilitychange',sync);
+motion.addEventListener?.('change',e=>{manualPause=e.matches;if(e.matches&&opening)finish();sync()});
+function finish(){if(!opening||finishing)return;finishing=true;clearTimeout(timer);iv.pause();intro.classList.add('leaving');setTimeout(()=>{intro.close();document.body.classList.remove('intro-open');opening=false;sync()},350)}
+let seen=false;try{seen=sessionStorage.getItem('oops-intro-v1')==='1'}catch{}
+if(!seen&&!motion.matches&&(!location.hash||location.hash==='#home')&&typeof intro.showModal==='function'){try{sessionStorage.setItem('oops-intro-v1','1')}catch{}opening=true;document.body.classList.add('intro-open');intro.showModal();intro.querySelector('.intro-skip').addEventListener('click',finish);intro.addEventListener('cancel',e=>{e.preventDefault();finish()});iv.addEventListener('error',finish,{once:true});timer=setTimeout(finish,3000);iv.src=src;iv.muted=true;iv.play().catch(finish)}sync()
+})();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/oops-sw.js').catch(()=>{});</script><script type="module">
 const endpoint="https://wsirmtnvjrjsvtsrxzyd.supabase.co/rest/v1/",apiKey="sb_publishable_QCwFzz4Oy2CLGFbcLmIzmw_R7iO7eWB";
