@@ -236,9 +236,35 @@ body.intro-open{overflow:hidden}
 @media(max-width:860px){.tile.on-air{min-height:0;aspect-ratio:4/5}}
 @media(max-width:480px){#home-pavo,.tile.on-air{grid-column:span 1;min-width:0;aspect-ratio:4/5}#home-pavo{padding:.85rem;gap:.45rem}#home-pavo .big{font-size:2.75rem}#home-pavo h2{font-size:1.3rem;overflow-wrap:anywhere}#home-pavo .arrow{width:1.9rem;height:1.9rem}#home-pavo .tag,#home-pavo .lab{font-size:.72rem}.tile.on-air{padding:.85rem}.on-air .air-copy{padding-right:0}.on-air .air-copy h2{font-size:1.4rem}.on-air .air-copy p{font-size:.72rem}.intro-stage video{max-width:none}.intro-stage::after{background:linear-gradient(0deg,#050505b0,transparent 45%,#05050556)}}
 @media(prefers-reduced-motion:reduce){#oops-intro[open]{display:none}}
+</style><style id="oops-media-direction">
+.hero.media-hero{isolation:isolate;background:#0b0b0c;min-height:24rem}
+.hero.media-hero .stage-media{position:absolute;inset:0 0 0 auto;width:67%;height:100%;object-fit:cover;object-position:center 69%;z-index:-3;opacity:.82}
+.hero.media-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080808 2%,#080808ec 28%,#08080875 60%,#08080820 100%),linear-gradient(0deg,#080808a0,transparent 52%);z-index:-2;pointer-events:none}
+.hero.media-hero h1{background:linear-gradient(180deg,#fff,#d7d7d7);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero.media-hero p{color:#e2e2e2}
+.hero.media-hero .sticker{background:#eee;color:#111}
+.hero.media-hero .logo-btn{z-index:2}
+.hero .ambient-toggle{position:absolute;bottom:1rem;right:1rem;z-index:3}
+.media-hero .hint{color:#eee;text-shadow:0 1px 6px #000}
+.shuffle-media{background:#161616;border-color:#383838;color:#fff;isolation:isolate;min-height:14rem}
+.shuffle-media:before{content:"";position:absolute;inset:0 0 0 auto;width:min(62%,20rem);background:url('/oops-wink.webp') center 39%/cover no-repeat;z-index:-3;opacity:.88}
+.shuffle-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#151515 4%,#151515f5 29%,#151515b0 53%,transparent 92%);z-index:-2;pointer-events:none}
+.shuffle-media h2,.shuffle-media p{max-width:58%}.shuffle-media p{color:#d7d7d7}.shuffle-media .btn{background:#eee;color:#111}
+.tile.light-media{isolation:isolate;background:#111;border-color:#414141;min-height:11rem}
+.light-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.65}
+.light-media:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090909ef,#090909a8 58%,#09090920);z-index:-2;pointer-events:none}
+.light-media p{color:#dedede;padding-right:1.3rem}
+.light-media .ambient-toggle{position:absolute;right:.7rem;bottom:.7rem;z-index:2}
+.ambient-toggle{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#141414c0;border:1px solid #fff5;color:#fff;font:700 1rem var(--body);cursor:pointer}
+.ambient-toggle[hidden]{display:none}
+#oops-intro .intro-showtime{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;transition:opacity .26s ease}
+#oops-intro.showtime .intro-showtime{opacity:1}
+#oops-intro.showtime .intro-brand{opacity:0;transition:opacity .16s ease}
+@media(max-width:860px){.hero.media-hero .stage-media{width:100%;object-position:center 68%;opacity:.7}.hero.media-hero:before{background:linear-gradient(90deg,#080808c9,#08080860 65%,#08080820),linear-gradient(0deg,#080808cc,transparent 60%)}}
+@media(max-width:480px){.hero.media-hero{min-height:21rem;padding-bottom:2.9rem}.shuffle-media{min-height:13rem}.shuffle-media h2,.shuffle-media p{max-width:61%}}
 </style></head>
 <body>
-<dialog id="oops-intro" aria-label="OOPS! welcome animation"><div class="intro-stage" aria-hidden="true"><video id="intro-video" muted playsinline preload="none" aria-hidden="true"></video></div><div class="intro-brand"><strong>OOPS!</strong><span>Where you at?</span></div><button type="button" class="intro-skip" autofocus>Skip intro</button><div class="intro-progress" aria-hidden="true"></div></dialog>
+<dialog id="oops-intro" aria-label="OOPS! welcome animation"><div class="intro-stage" aria-hidden="true"><video id="intro-video" muted playsinline preload="none" aria-hidden="true"></video><img class="intro-showtime" src="/oops-showtime.webp" alt="" width="736" height="1308"></div><div class="intro-brand"><strong>OOPS!</strong><span>Where you at?</span></div><button type="button" class="intro-skip" autofocus>Skip intro</button><div class="intro-progress" aria-hidden="true"></div></dialog>
 <a class="vh" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="mark" href="#home" aria-label="OOPS! home"><img src="/favicon.png" alt="" width="38" height="38">OOPS!</a>
@@ -250,7 +276,7 @@ body.intro-open{overflow:hidden}
 <section class="screen" id="home" aria-label="Home">
   <div class="ticker" aria-hidden="true"><div class="track"><span>WHERE YOU AT?</span><span class="star" aria-hidden="true">✺</span><span>OOPS!</span><span class="star" aria-hidden="true">✺</span><span>NOT YOUR USUAL PLANS</span><span class="star" aria-hidden="true">✺</span><span>OOPS! EVENTS</span><span class="star" aria-hidden="true">✺</span><span>DELHI NCR</span><span class="star" aria-hidden="true">✺</span><span>WHERE YOU AT?</span><span class="star" aria-hidden="true">✺</span><span>OOPS!</span><span class="star" aria-hidden="true">✺</span><span>NOT YOUR USUAL PLANS</span><span class="star" aria-hidden="true">✺</span><span>OOPS! EVENTS</span><span class="star" aria-hidden="true">✺</span><span>DELHI NCR</span><span class="star" aria-hidden="true">✺</span></div></div>
   <div class="bento">
-    <div class="tile hero s4 r2">
+    <div class="tile hero media-hero s4 r2"><video class="stage-media" muted playsinline loop preload="none" aria-hidden="true" data-ambient="/oops-stage.mp4" data-label="concert animation"></video><button type="button" class="ambient-toggle" aria-label="Play concert animation">▶</button>
       <button class="logo-btn" type="button" id="shout" aria-label="Make the logo shout"><img src="/favicon.png" alt="" width="132" height="132"></button>
       <span class="hint" aria-hidden="true">tap it</span>
       <div><span class="sticker">wya?</span>
@@ -268,7 +294,7 @@ body.intro-open{overflow:hidden}
       <div class="air-copy"><h2>ON AIR.</h2><p>The OOPS! energy.</p></div>
       <button class="air-toggle" type="button" id="air-toggle" aria-label="Play animation">▶</button>
     </article>
-    <div class="tile chrome s3">
+    <div class="tile shuffle-media s3">
       <span class="lab">Can't decide?</span>
       <div><h2 id="shuffle-out">Tap shuffle</h2><p id="shuffle-txt">We'll pick the vibe.</p></div>
       <div class="acts"><button class="btn" type="button" id="shuffle">Shuffle</button></div>
@@ -277,7 +303,7 @@ body.intro-open{overflow:hidden}
       <h2>Not your average event.</h2>
       <p>OOPS! (OOPS WYA, short for Where You At?) is an independent events brand built around music, people and unexpected stories, from Noida to Delhi NCR.</p>
     </div>
-    <div class="tile s3">
+    <div class="tile light-media s3"><video muted playsinline loop preload="none" aria-hidden="true" data-ambient="/oops-lights.mp4" data-label="light animation"></video><button class="ambient-toggle" type="button" aria-label="Play light animation">▶</button>
       <h2>Less ordinary. More memorable.</h2>
       <p>Experience first. Good company. Make it yours: private celebrations and collaborations shaped around your ideas.</p>
     </div>
@@ -541,7 +567,20 @@ addEventListener('hashchange',sync);document.addEventListener('visibilitychange'
 motion.addEventListener?.('change',e=>{manualPause=e.matches;if(e.matches&&opening)finish();sync()});
 function finish(){if(!opening||finishing)return;finishing=true;clearTimeout(timer);iv.pause();intro.classList.add('leaving');setTimeout(()=>{intro.close();document.body.classList.remove('intro-open');opening=false;sync()},350)}
 let seen=false;try{seen=sessionStorage.getItem('oops-intro-v1')==='1'}catch{}
-if(!seen&&!motion.matches&&(!location.hash||location.hash==='#home')&&typeof intro.showModal==='function'){try{sessionStorage.setItem('oops-intro-v1','1')}catch{}opening=true;document.body.classList.add('intro-open');intro.showModal();intro.querySelector('.intro-skip').addEventListener('click',finish);intro.addEventListener('cancel',e=>{e.preventDefault();finish()});iv.addEventListener('error',finish,{once:true});timer=setTimeout(finish,3000);iv.src=src;iv.muted=true;iv.play().catch(finish)}sync()
+if(!seen&&!motion.matches&&(!location.hash||location.hash==='#home')&&typeof intro.showModal==='function'){try{sessionStorage.setItem('oops-intro-v1','1')}catch{}opening=true;document.body.classList.add('intro-open');intro.showModal();intro.querySelector('.intro-skip').addEventListener('click',finish);intro.addEventListener('cancel',e=>{e.preventDefault();finish()});iv.addEventListener('error',finish,{once:true});setTimeout(()=>{if(opening&&!finishing)intro.classList.add("showtime")},2250);timer=setTimeout(finish,3000);iv.src=src;iv.muted=true;iv.play().catch(finish)}sync()
+})();
+</script>
+<script id="ambient-media-controller">
+(()=>{const dialog=document.getElementById('oops-intro'),media=matchMedia('(prefers-reduced-motion: reduce)'),home=document.getElementById('home');let loaded=[];
+for(const v of document.querySelectorAll('video[data-ambient]')){
+const tile=v.parentElement,button=tile.querySelector('.ambient-toggle');let inView=false,pausedByUser=media.matches;
+const icon=()=>{button.textContent=v.paused?'▶':'Ⅱ';button.setAttribute('aria-label',(v.paused?'Play ':'Pause ')+v.dataset.label)};
+function update(){if(inView&&!pausedByUser&&!dialog.open&&home.classList.contains('on')&&!document.hidden){if(!v.hasAttribute('src'))v.src=v.dataset.ambient;v.play().catch(icon)}else v.pause();icon()}
+v.addEventListener('play',icon);v.addEventListener('pause',icon);v.addEventListener('error',()=>{button.hidden=true;v.style.visibility='hidden'});
+button.addEventListener('click',()=>{pausedByUser=!v.paused;update()});media.addEventListener?.('change',e=>{pausedByUser=e.matches;update()});
+if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{inView=e.isIntersecting;update()},{threshold:.22}).observe(tile);else inView=true;
+loaded.push(update);update();}
+const all=()=>loaded.forEach(f=>f());document.addEventListener('visibilitychange',all);addEventListener('hashchange',all);new MutationObserver(all).observe(dialog,{attributes:true,attributeFilter:['open']});
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/oops-sw.js').catch(()=>{});</script><script type="module">
