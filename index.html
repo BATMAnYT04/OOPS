@@ -276,10 +276,12 @@ body.intro-open{overflow:hidden}
 @media(max-width:700px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}#gallery .m{border-radius:14px}.tile.hero.clean-hero{min-height:21rem}}
 </style>
 <style id="app-hero-design">
-/* Clean, typography-led home card. No decorative media. */
+/* Clean, typography-led home card with the supplied photo softly blended into the panel. */
 #home{padding-top:.5rem}
 #home .bento{gap:12px}
 .tile.hero.app-hero{background:linear-gradient(145deg,#18191d 0%,#0d0e10 60%);border:1px solid #ffffff16;min-height:0;padding:clamp(22px,3.6vw,40px);border-radius:26px;isolation:isolate;gap:clamp(24px,4vw,42px);justify-content:space-between}
+.app-hero::before{content:"";position:absolute;inset:0 0 0 auto;width:67%;z-index:-2;background:url('/wya-golden-crowd.webp') center 53%/cover no-repeat;opacity:.66;filter:saturate(.78);mask-image:linear-gradient(90deg,transparent 0%,#000 48%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 48%);pointer-events:none}
+.app-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0d0e10 0%,#0d0e10cf 25%,#0d0e1040 70%,#0d0e101c 100%),linear-gradient(0deg,#0d0e10f5 0%,#0d0e1060 24%,transparent 65%,#0d0e1040 100%);pointer-events:none}
 .app-hero .hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .app-hero .hero-location{font:600 .8rem var(--body);letter-spacing:.015em;color:#b4b6bd}
 .hero.app-hero .logo-btn{position:relative;inset:auto;width:48px;height:48px;border:1px solid #ffffff20;border-radius:15px;background:#ffffff06;display:grid;place-items:center}
@@ -299,6 +301,9 @@ body.intro-open{overflow:hidden}
 @media(max-width:700px){
   #home{padding-top:5px}
   .tile.hero.app-hero{border-radius:22px;padding:19px;gap:25px}
+  .app-hero::before{width:100%;opacity:.58;background-position:center 49%;mask-image:none;-webkit-mask-image:none}
+  .app-hero::after{background:linear-gradient(0deg,#0d0e10 0%,#0d0e10de 24%,#0d0e106e 61%,#0d0e104b 100%),linear-gradient(90deg,#0d0e10a0 0%,transparent 80%)}
+  .hero.app-hero h1{text-shadow:0 2px 24px #0005}
   .hero.app-hero h1{font-size:clamp(2.9rem,13.1vw,5.2rem);line-height:.92;letter-spacing:-.065em}
   .app-hero .hero-content{gap:20px}
   .app-hero .hero-footer{display:grid;gap:15px;padding-top:16px}
