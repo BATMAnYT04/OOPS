@@ -357,6 +357,14 @@ body.intro-open{overflow:hidden}
  #quotes-empty{grid-template-columns:auto minmax(0,1fr);gap:12px}
  .review-link{grid-column:1/-1;width:100%}
 }
+</style><style id="looping-moments-gallery">
+.moments-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2.6rem 0 1rem}
+.moments-heading .sub{margin:0}
+.moments-toggle{border:1px solid #ffffff24;background:#18191d;color:#e9ebee;border-radius:12px;padding:10px 12px;font:700 .8rem var(--body);min-height:42px;cursor:pointer;white-space:nowrap}
+.moments-toggle:hover{background:#292b30}
+#gallery .m{aspect-ratio:9/16}
+#gallery .m video{object-fit:cover;background:#101010}
+@media(max-width:700px){#gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.moments-heading{margin-top:2rem}.moments-toggle{font-size:.75rem;padding:8px 10px}#gallery .moment-label{font-size:clamp(.59rem,2.4vw,.75rem);line-height:1.2}}
 </style></head>
 <body>
 <dialog id="oops-intro" aria-label="OOPS! welcome animation"><div class="intro-stage" aria-hidden="true"><video id="intro-video" muted playsinline preload="none" aria-hidden="true"></video><img class="intro-showtime" src="/oops-showtime.webp" alt="" width="736" height="1308"></div><div class="intro-brand"><strong>OOPS!</strong><span>Where you at?</span></div><button type="button" class="intro-skip" autofocus>Skip intro</button><div class="intro-progress" aria-hidden="true"></div></dialog>
@@ -412,7 +420,7 @@ body.intro-open{overflow:hidden}
     </a>
   </div>
   <div id="moments" aria-labelledby="moments-title">
-    <h2 class="sub" id="moments-title">Moments.</h2><p class="moments-note">Concert and music clips.</p>
+    <div class="moments-heading"><h2 class="sub" id="moments-title">Moments.</h2><button type="button" class="moments-toggle" id="moments-toggle">Pause clips</button></div>
     <div class="gallery" id="gallery" aria-label="Curated music videos"></div>
     <div class="gallery gallery-empty" id="gallery-empty" aria-label="Gallery availability">
       <div class="m ph tall"><div>Event photos<small>Coming soon</small></div></div>
@@ -595,9 +603,9 @@ $('#shout').onclick=()=>{
    Leave src empty to show a placeholder tile.
    size: '' (normal), 'tall' or 'wide'. Videos can have a poster image. */
 const MEDIA=[
- {type:'video',src:'/oops-new-moment.mp4',poster:'/oops-new-moment.webp',alt:'Outdoor music event clip',label:'On Air'},
- {type:'video',src:'/oops-stage.mp4',poster:'/moments-concert-poster.webp',alt:'Concert stage and lighting clip',label:'Live energy'},
- {type:'video',src:'/oops-lights.mp4',poster:'/moments-lights-poster.webp',alt:'Stage lighting and disco ball clip',label:'Light show'}
+ {type:'video',src:'/moments-new-1.mp4',poster:'/moments-new-1.webp',alt:'Golden stage lighting and performer',label:'Stage lights'},
+ {type:'video',src:'/moments-new-2.mp4',poster:'/moments-new-2.webp',alt:'Music event atmosphere',label:'The atmosphere'},
+ {type:'video',src:'/moments-new-3.mp4',poster:'/moments-new-3.webp',alt:'Live percussion performance',label:'Live percussion'}
 ];
 /* text, name, event. Set sample:false (or remove it) once the quote is real. */
 const TESTIMONIALS=[]; // Add genuine approved guest quotes here.
@@ -607,7 +615,13 @@ function closeLb(){lb.close();lbBody.replaceChildren()}
 $('#lb-close').onclick=closeLb;
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 lb.addEventListener('close',()=>lbBody.replaceChildren());
-const watch=typeof IntersectionObserver==='function'?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;e.isIntersecting&&!still?v.play().catch(()=>{}):v.pause()}),{threshold:.4}):{observe(){}};
+const galleryMotion=matchMedia('(prefers-reduced-motion: reduce)'),galleryToggle=$('#moments-toggle'),galleryState=new Map();
+let galleryPaused=galleryMotion.matches;
+const syncClips=()=>{for(const [v,visible] of galleryState){if(visible&&!galleryPaused&&!document.hidden&&!lb.open&&$('#home').classList.contains('on')){v.play().catch(()=>{})}else v.pause()}galleryToggle.textContent=galleryPaused?'Play clips':'Pause clips'};
+const watch=typeof IntersectionObserver==='function'?new IntersectionObserver(es=>{es.forEach(e=>galleryState.set(e.target,e.isIntersecting&&e.intersectionRatio>=.25));syncClips()},{threshold:[0,.25]}):null;
+galleryToggle.addEventListener('click',()=>{galleryPaused=!galleryPaused;syncClips()});
+galleryMotion.addEventListener?.('change',e=>{galleryPaused=e.matches;syncClips()});
+document.addEventListener('visibilitychange',syncClips);addEventListener('hashchange',syncClips);lb.addEventListener('close',syncClips);
 MEDIA.filter(m=>m.src).forEach(m=>{
   const b=document.createElement('button');b.type='button';b.className='m '+(m.size||'');b.setAttribute('aria-label',m.alt||'Open');
   if(!m.src){
@@ -615,17 +629,17 @@ MEDIA.filter(m=>m.src).forEach(m=>{
     const d=document.createElement('div');d.textContent=m.type==='video'?'Your clip here':'Your photo here';
     const sm=document.createElement('small');sm.textContent='Add it in index.html';d.append(sm);b.append(d);
   }else if(m.type==='video'){
-    const v=document.createElement('img');v.src=m.poster;v.alt='';v.loading='lazy';
+    const v=document.createElement('video');v.poster=m.poster;v.src=m.src;v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.setAttribute('aria-hidden','true');galleryState.set(v,!watch);
     const p=document.createElement('span');p.className='play';p.textContent='▶';p.setAttribute('aria-hidden','true');
     b.append(v,p);
-    b.onclick=()=>{const f=document.createElement('video');f.src=m.src;f.controls=true;f.muted=true;f.autoplay=true;f.playsInline=true;lbBody.replaceChildren(f);lb.showModal()};
+    b.onclick=()=>{const f=document.createElement('video');f.src=m.src;f.controls=true;f.muted=true;f.autoplay=true;f.loop=true;f.playsInline=true;lbBody.replaceChildren(f);lb.showModal();syncClips()};
   }else{
     const i=document.createElement('img');i.src=m.src;i.alt=m.alt||'';i.loading='lazy';b.append(i);
     b.onclick=()=>{const f=document.createElement('img');f.src=m.src;f.alt=m.alt||'';lbBody.replaceChildren(f);lb.showModal()};
   }
   if(m.label){const l=document.createElement('span');l.className='moment-label';l.textContent=m.label;b.append(l)}
-  $('#gallery').append(b);
-});
+  $('#gallery').append(b);const clip=b.querySelector('video');if(clip&&watch)watch.observe(clip);
+});syncClips();
 TESTIMONIALS.filter(t=>!t.sample).forEach(t=>{
   const f=document.createElement('figure');f.className='q';
   const q=document.createElement('blockquote');q.textContent='\u201C'+t.text+'\u201D';
