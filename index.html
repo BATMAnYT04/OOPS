@@ -247,21 +247,16 @@ body.intro-open{overflow:hidden}
 .hero .ambient-toggle{position:absolute;bottom:1rem;right:1rem;z-index:3}
 .media-hero .hint{color:#eee;text-shadow:0 1px 6px #000}
 .shuffle-media{background:#161616;border-color:#383838;color:#fff;isolation:isolate;min-height:14rem}
-.shuffle-media:before{content:"";position:absolute;inset:0 0 0 auto;width:min(62%,20rem);background:url('/oops-wink.webp') center 39%/cover no-repeat;z-index:-3;opacity:.88}
-.shuffle-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#151515 4%,#151515f5 29%,#151515b0 53%,transparent 92%);z-index:-2;pointer-events:none}
-.shuffle-media h2,.shuffle-media p{max-width:58%}.shuffle-media p{color:#d7d7d7}.shuffle-media .btn{background:#eee;color:#111}
+.shuffle-media h2,.shuffle-media p{max-width:100%}.shuffle-media p{color:#d7d7d7}.shuffle-media .btn{background:#eee;color:#111}
 .tile.light-media{isolation:isolate;background:#111;border-color:#414141;min-height:11rem}
-.light-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.65}
-.light-media:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090909ef,#090909a8 58%,#09090920);z-index:-2;pointer-events:none}
-.light-media p{color:#dedede;padding-right:1.3rem}
-.light-media .ambient-toggle{position:absolute;right:.7rem;bottom:.7rem;z-index:2}
+.light-media p{color:#dedede;padding-right:0}
 .ambient-toggle{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#141414c0;border:1px solid #fff5;color:#fff;font:700 1rem var(--body);cursor:pointer}
 .ambient-toggle[hidden]{display:none}
 #oops-intro .intro-showtime{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;transition:opacity .26s ease}
 #oops-intro.showtime .intro-showtime{opacity:1}
 #oops-intro.showtime .intro-brand{opacity:0;transition:opacity .16s ease}
 @media(max-width:860px){.hero.media-hero .stage-media{width:100%;object-position:center 68%;opacity:.7}.hero.media-hero:before{background:linear-gradient(90deg,#080808c9,#08080860 65%,#08080820),linear-gradient(0deg,#080808cc,transparent 60%)}}
-@media(max-width:480px){.hero.media-hero{min-height:21rem;padding-bottom:2.9rem}.shuffle-media{min-height:13rem}.shuffle-media h2,.shuffle-media p{max-width:61%}}
+@media(max-width:480px){.hero.media-hero{min-height:21rem;padding-bottom:2.9rem}.shuffle-media{min-height:13rem}.shuffle-media h2,.shuffle-media p{max-width:100%}}
 </style><style id="moments-refresh">
 .tile.hero.clean-hero{background:radial-gradient(ellipse at 90% 12%,#343434 0%,#171717 31%,#0a0a0a 76%);border-color:#333;min-height:24rem}
 .hero.clean-hero h1{background:linear-gradient(180deg,#fff,#d6d6d6 65%,#a5a5a5);background-clip:text;-webkit-background-clip:text;color:transparent}
@@ -362,7 +357,7 @@ body.intro-open{overflow:hidden}
       <h2>Not your average event.</h2>
       <p>OOPS! (OOPS WYA, short for Where You At?) is an independent events brand built around music, people and unexpected stories, from Noida to Delhi NCR.</p>
     </div>
-    <div class="tile light-media s3"><video muted playsinline loop preload="none" aria-hidden="true" data-ambient="/oops-lights.mp4" data-label="light animation"></video><button class="ambient-toggle" type="button" aria-label="Play light animation">▶</button>
+    <div class="tile light-media s3">
       <h2>Less ordinary. More memorable.</h2>
       <p>Experience first. Good company. Make it yours: private celebrations and collaborations shaped around your ideas.</p>
     </div>
