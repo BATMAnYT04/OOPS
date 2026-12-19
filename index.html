@@ -365,6 +365,79 @@ body.intro-open{overflow:hidden}
 #gallery .m{aspect-ratio:9/16}
 #gallery .m video{object-fit:cover;background:#101010}
 @media(max-width:700px){#gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.moments-heading{margin-top:2rem}.moments-toggle{font-size:.75rem;padding:8px 10px}#gallery .moment-label{font-size:clamp(.59rem,2.4vw,.75rem);line-height:1.2}}
+</style><style id="home-color-doodles">
+/* Varied dashboard grid with a dedicated, colourful motif for each card. */
+#home .bento{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-areas:"hero hero hero hero hero hero hero hero countdown countdown countdown countdown" "air air air air shuffle shuffle shuffle shuffle shuffle shuffle shuffle shuffle" "about about about about about about about less less less less less" "social social social social social contact contact contact contact contact contact contact";gap:12px}
+#home .bento>.hero{grid-area:hero;min-height:330px}
+#home .bento>.tile.dashboard-countdown{grid-area:countdown;--accent:#b8f178}
+#home .bento>.tile.dashboard-air{grid-area:air;--accent:#ea87e7}
+#home .bento>.dashboard-shuffle{grid-area:shuffle;--accent:#8aa6ff}
+#home .bento>.dashboard-about{grid-area:about;--accent:#75dbd2}
+#home .bento>.dashboard-less{grid-area:less;--accent:#f3d77e}
+#home .bento>.dashboard-social{grid-area:social;--accent:#e4a3ef}
+#home .bento>.dashboard-contact{grid-area:contact;--accent:#a5d7ff}
+#home .bento>.tile:not(.hero){isolation:isolate;min-width:0;position:relative;min-height:174px;aspect-ratio:auto;border:1px solid color-mix(in srgb,var(--accent) 18%,#2a2b32);background:#15161b;background:radial-gradient(ellipse at 95% 7%,color-mix(in srgb,var(--accent) 16%,#15161b),#15161b 58%);border-radius:23px;gap:13px;padding:clamp(17px,2.3vw,25px)}
+#home .bento>.tile:not(.hero)::after,#home .bento>.tile:not(.hero)::before,#home .bento>.tile.on-air::before{content:none}
+#home .bento>.tile:not(.hero) h2{position:relative;z-index:1;line-height:1.02;max-width:100%}
+#home .bento>.tile:not(.hero) p{position:relative;z-index:1;color:#c0c1ca;line-height:1.55}
+#home .bento>.tile:not(.hero) .lab{color:#c2c5cf}
+#home .bento>.tile.dashboard-countdown{justify-content:space-between;min-height:330px}
+#home .dashboard-countdown .big{color:#effadf}
+#home .dashboard-countdown .countdown-bottom{border-color:#ffffff1a}
+#home .dashboard-countdown .arrow{background:#b8f178;color:#161b11}
+#home .bento>.tile.dashboard-air{min-height:202px;justify-content:flex-end}
+#home .bento>.dashboard-shuffle p{max-width:40ch}
+#home .bento>.dashboard-shuffle .btn{background:#cdd7ff;color:#181b28}
+#home .bento>.dashboard-about p,#home .bento>.dashboard-less p{max-width:39ch}
+#home .bento>.tile.dashboard-social,#home .bento>.tile.dashboard-contact{min-height:155px}
+#home .bento>.dashboard-contact .arrow{background:#a5d7ff!important;color:#10202c!important}
+#home .hero.app-hero h1{font-size:clamp(3.5rem,7.2vw,5.65rem)}
+.card-art{position:absolute;display:block;width:170px;height:170px;right:-4px;top:-12px;color:var(--accent);pointer-events:none;z-index:-1;opacity:.76}
+.card-art i,.card-art b,.card-art em{position:absolute;display:block;font-style:normal;line-height:1;pointer-events:none}
+.card-art b{font-family:var(--display);font-weight:800}
+.card-art em{font-size:1.6rem;color:color-mix(in srgb,var(--accent) 80%,white)}
+.art-countdown{top:8px;right:1px;opacity:.5;width:140px;height:140px}
+.art-countdown i{width:108px;height:108px;top:10px;right:-8px;border:1px dashed var(--accent);border-radius:50%;transform:rotate(16deg)}
+.art-countdown b{font-size:5rem;top:14px;right:5px;transform:rotate(-12deg);text-shadow:0 0 25px #b8f17860}
+.art-countdown em{bottom:9px;left:10px}
+.art-air{width:180px;height:180px;top:48%;right:0;transform:translateY(-53%);opacity:.86}
+.art-air i{width:136px;height:136px;right:4px;top:4px;border:2px solid #d3a5ff;border-radius:50%;transform:rotate(-18deg) scaleX(1.23);box-shadow:0 0 0 12px #ad68ff19,0 0 0 24px #ea87e711}
+.art-air b{font-size:7.3rem;right:27px;top:12px;transform:rotate(-13deg);color:#f090f0;letter-spacing:-.15em;text-shadow:3px 3px 0 #6852b2}
+.art-air em{right:13px;top:7px;color:#d8f5ff}
+.art-shuffle{right:4px;top:1px}
+.art-shuffle i{width:125px;height:125px;top:18px;right:-8px;border:1.5px solid #86b4ff;border-radius:28% 72% 64% 36%;transform:rotate(24deg);opacity:.49}
+.art-shuffle b{font-size:7.2rem;top:0;right:12px;transform:rotate(-24deg);color:#8aa6ff}
+.art-shuffle em{left:10px;bottom:20px;color:#b8f4ff}
+.art-about{right:2px;top:-7px;opacity:.52}
+.art-about i{width:120px;height:78px;border:2px solid var(--accent);border-radius:34px 40px 40px 12px;right:4px;top:19px;transform:rotate(-17deg)}
+.art-about b{font-size:4rem;right:27px;top:25px;transform:rotate(-17deg);letter-spacing:-.14em}
+.art-about em{right:10px;top:108px}
+.art-less{right:0;top:-22px;opacity:.62}
+.art-less i{width:115px;height:115px;border:1.5px dashed var(--accent);border-radius:50%;top:20px;right:2px}
+.art-less b{font-size:6.2rem;top:20px;right:10px;transform:rotate(-9deg);color:#f3d77e}
+.art-less em{top:18px;left:12px}
+.art-social{right:8px;top:-8px;opacity:.49}
+.art-social i{width:122px;height:122px;top:8px;right:-4px;border:1.5px dashed var(--accent);border-radius:50%}
+.art-social b{font-size:5.9rem;top:7px;right:17px;transform:rotate(-12deg);color:#e4a3ef}
+.art-social em{top:98px;left:12px}
+.art-contact{right:14px;top:3px;opacity:.5}
+.art-contact i{width:128px;height:90px;top:16px;right:-1px;border:2px solid var(--accent);border-radius:58px 58px 10px 58px;transform:rotate(-12deg)}
+.art-contact b{font-size:6rem;top:-15px;right:19px;transform:rotate(-12deg)}
+.art-contact em{bottom:16px;left:6px}
+@media(max-width:860px){
+ #home .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hero hero" "countdown air" "shuffle shuffle" "about about" "less less" "social contact"}
+ #home .bento>.hero{min-height:0}
+ #home .hero.app-hero h1{font-size:clamp(3rem,13.1vw,5.2rem)}
+ #home .bento>.dashboard-countdown,#home .bento>.tile.dashboard-air{min-height:210px}
+ #home .bento>.tile.dashboard-social,#home .bento>.tile.dashboard-contact{min-height:152px}
+ #home .bento>.dashboard-social h2,#home .bento>.dashboard-contact h2{font-size:clamp(1.05rem,4vw,1.45rem)}
+ #home .bento>.tile:not(.hero){border-radius:20px;padding:17px}
+ .art-countdown{transform:scale(.72);transform-origin:top right;right:-8px}
+ .art-air{transform:translateY(-53%) scale(.75);transform-origin:right center}
+ .art-social,.art-contact{transform:scale(.67);transform-origin:top right;right:-13px}
+}
+@media(max-width:480px){#home .bento{gap:10px}#home .bento>.tile:not(.hero){padding:13px;min-height:145px}#home .bento>.dashboard-countdown,#home .bento>.tile.dashboard-air{min-height:200px}#home .bento>.dashboard-countdown .big{font-size:clamp(2.35rem,10vw,3.3rem)}#home .bento>.dashboard-countdown .countdown-bottom{align-items:center}#home .bento>.dashboard-countdown h2{font-size:.9rem}#home .bento>.tile.dashboard-shuffle,#home .bento>.tile.dashboard-about,#home .bento>.tile.dashboard-less{min-height:163px}.card-art:not(.art-air):not(.art-countdown):not(.art-social):not(.art-contact){transform:scale(.82);transform-origin:top right;right:-6px;opacity:.46}}
+@media(prefers-reduced-motion:reduce){.card-art{animation:none!important}}
 </style></head>
 <body>
 <dialog id="oops-intro" aria-label="OOPS! welcome animation"><div class="intro-stage" aria-hidden="true"><video id="intro-video" muted playsinline preload="none" aria-hidden="true"></video><img class="intro-showtime" src="/oops-showtime.webp" alt="" width="736" height="1308"></div><div class="intro-brand"><strong>OOPS!</strong><span>Where you at?</span></div><button type="button" class="intro-skip" autofocus>Skip intro</button><div class="intro-progress" aria-hidden="true"></div></dialog>
@@ -391,31 +464,38 @@ body.intro-open{overflow:hidden}
         </div>
       </div>
     </div>
-    <a class="tile violet s3" id="home-pavo" href="#events">
+    <a class="tile violet s3 dashboard-countdown" id="home-pavo" href="#events">
+      <span class="card-art art-countdown" aria-hidden="true"><i></i><b>✳</b><em>✧</em></span>
       <span class="countdown-label">Next up</span>
       <div class="countdown-main"><div class="big" id="days">—</div><div class="lab" id="days-lab">Checking events</div></div>
       <div class="countdown-bottom"><h2 id="home-event-name">Discover events.</h2><span class="arrow" aria-hidden="true">↗</span></div>
     </a>
-    <article class="tile on-air s3" aria-label="OOPS! On Air">
+    <article class="tile on-air s3 dashboard-air" aria-label="OOPS! On Air">
+      <span class="card-art art-air" aria-hidden="true"><i></i><b>O!</b><em>✦</em></span>
       <div class="air-copy"><h2>ON AIR.</h2><p>The OOPS! energy.</p></div>
     </article>
-    <div class="tile shuffle-media s3">
+    <div class="tile shuffle-media s3 dashboard-shuffle">
+      <span class="card-art art-shuffle" aria-hidden="true"><i></i><b>↻</b><em>✧</em></span>
       <span class="lab">Can't decide?</span>
       <div><h2 id="shuffle-out">Tap shuffle</h2><p id="shuffle-txt">We'll pick the vibe.</p></div>
       <div class="acts"><button class="btn" type="button" id="shuffle">Shuffle</button></div>
     </div>
-    <div class="tile s3">
+    <div class="tile s3 dashboard-about">
+      <span class="card-art art-about" aria-hidden="true"><i></i><b>O!</b><em>✦</em></span>
       <h2>Not your average event.</h2>
       <p>OOPS! (OOPS WYA, short for Where You At?) is an independent events brand built around music, people and unexpected stories, from Noida to Delhi NCR.</p>
     </div>
-    <div class="tile light-media s3">
+    <div class="tile light-media s3 dashboard-less">
+      <span class="card-art art-less" aria-hidden="true"><i></i><b>✦</b><em>✧</em></span>
       <h2>Less ordinary. More memorable.</h2>
       <p>Experience first. Good company. Make it yours: private celebrations and collaborations shaped around your ideas.</p>
     </div>
-    <a class="tile dark s3" href="https://www.instagram.com/oopswya/" target="_blank" rel="noopener">
+    <a class="tile dark s3 dashboard-social" href="https://www.instagram.com/oopswya/" target="_blank" rel="noopener">
+      <span class="card-art art-social" aria-hidden="true"><i></i><b>@</b><em>✦</em></span>
       <span class="lab">Follow along</span><h2>@oopswya</h2><span class="arrow" aria-hidden="true">↗</span>
     </a>
-    <a class="tile s6" href="#contact">
+    <a class="tile s6 dashboard-contact" href="#contact">
+      <span class="card-art art-contact" aria-hidden="true"><i></i><b>…</b><em>✧</em></span>
       <span class="lab" style="color:var(--mute)">Got a plan?</span><h2>Spill it.</h2><span class="arrow" style="background:var(--violet);color:#fff" aria-hidden="true">↗</span>
     </a>
   </div>
