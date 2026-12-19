@@ -479,7 +479,6 @@ body.intro-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#vibe-grid .v{transition:none;transform:none}}
 </style></head>
 <body>
-<dialog id="oops-intro" aria-label="OOPS! welcome animation"><div class="intro-stage" aria-hidden="true"><video id="intro-video" muted playsinline preload="none" aria-hidden="true"></video><img class="intro-showtime" src="/oops-showtime.webp" alt="" width="736" height="1308"></div><div class="intro-brand"><strong>OOPS!</strong><span>Where you at?</span></div><button type="button" class="intro-skip" autofocus>Skip intro</button><div class="intro-progress" aria-hidden="true"></div></dialog>
 <a class="vh" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="mark" href="#home" aria-label="OOPS! home"><img src="/favicon.png" alt="" width="38" height="38">OOPS!</a>
@@ -811,27 +810,6 @@ if(matchMedia('(pointer:fine)').matches&&!still){
 $('#review-link').addEventListener('click',()=>{$('#topic').value='Event feedback';});
 /* Enquiries: use the existing real endpoint. */
 $('#contact-form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button[type=submit]'),s=$('#sent');if(b.disabled)return;b.disabled=true;s.hidden=false;s.textContent='Sending…';try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw Error();s.textContent='Sent. Thanks for reaching out!';f.reset()}catch{s.textContent='Unable to send. Please try again or email us.'}finally{b.disabled=false}});
-</script>
-<script id="intro-controller">
-(()=>{const src='/oops-on-air.mp4',intro=document.getElementById('oops-intro'),iv=document.getElementById('intro-video'),motion=matchMedia('(prefers-reduced-motion: reduce)');let opening=false,finishing=false,timer;
-function finish(){if(!opening||finishing)return;finishing=true;clearTimeout(timer);iv.pause();intro.classList.add('leaving');setTimeout(()=>{intro.close();document.body.classList.remove('intro-open');opening=false},350)}
-motion.addEventListener?.('change',e=>{if(e.matches&&opening)finish()});
-let seen=false;try{seen=sessionStorage.getItem('oops-intro-v1')==='1'}catch{}
-if(!seen&&!motion.matches&&(!location.hash||location.hash==='#home')&&typeof intro.showModal==='function'){try{sessionStorage.setItem('oops-intro-v1','1')}catch{}opening=true;document.body.classList.add('intro-open');intro.showModal();intro.querySelector('.intro-skip').addEventListener('click',finish);intro.addEventListener('cancel',e=>{e.preventDefault();finish()});iv.addEventListener('error',finish,{once:true});setTimeout(()=>{if(opening&&!finishing)intro.classList.add('showtime')},2250);timer=setTimeout(finish,3000);iv.src=src;iv.muted=true;iv.play().catch(finish)}
-})();
-</script>
-<script id="ambient-media-controller">
-(()=>{const dialog=document.getElementById('oops-intro'),media=matchMedia('(prefers-reduced-motion: reduce)'),home=document.getElementById('home');let loaded=[];
-for(const v of document.querySelectorAll('video[data-ambient]')){
-const tile=v.parentElement,button=tile.querySelector('.ambient-toggle');let inView=false,pausedByUser=media.matches;
-const icon=()=>{button.textContent=v.paused?'▶':'Ⅱ';button.setAttribute('aria-label',(v.paused?'Play ':'Pause ')+v.dataset.label)};
-function update(){if(inView&&!pausedByUser&&!dialog.open&&home.classList.contains('on')&&!document.hidden){if(!v.hasAttribute('src'))v.src=v.dataset.ambient;v.play().catch(icon)}else v.pause();icon()}
-v.addEventListener('play',icon);v.addEventListener('pause',icon);v.addEventListener('error',()=>{button.hidden=true;v.style.visibility='hidden'});
-button.addEventListener('click',()=>{pausedByUser=!v.paused;update()});media.addEventListener?.('change',e=>{pausedByUser=e.matches;update()});
-if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{inView=e.isIntersecting;update()},{threshold:.22}).observe(tile);else inView=true;
-loaded.push(update);update();}
-const all=()=>loaded.forEach(f=>f());document.addEventListener('visibilitychange',all);addEventListener('hashchange',all);new MutationObserver(all).observe(dialog,{attributes:true,attributeFilter:['open']});
-})();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/oops-sw.js').catch(()=>{});</script><script type="module">
 const endpoint="https://wsirmtnvjrjsvtsrxzyd.supabase.co/rest/v1/",apiKey="sb_publishable_QCwFzz4Oy2CLGFbcLmIzmw_R7iO7eWB";
