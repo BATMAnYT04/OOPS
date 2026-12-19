@@ -349,7 +349,7 @@ body.intro-open{overflow:hidden}
       <span class="arrow" aria-hidden="true">↗</span>
     </a>
     <article class="tile on-air s3" aria-label="OOPS! On Air">
-      <video id="air-video" muted playsinline loop preload="none" aria-hidden="true"></video>
+      <video id="air-video" muted playsinline loop preload="none" poster="/oops-new-moment.webp" aria-hidden="true"></video>
       <div class="air-copy"><h2>ON AIR.</h2><p>The OOPS! energy.</p></div>
       <button class="air-toggle" type="button" id="air-toggle" aria-label="Play animation">▶</button>
     </article>
@@ -557,6 +557,7 @@ $('#shout').onclick=()=>{
    Leave src empty to show a placeholder tile.
    size: '' (normal), 'tall' or 'wide'. Videos can have a poster image. */
 const MEDIA=[
+ {type:'video',src:'/oops-new-moment.mp4',poster:'/oops-new-moment.webp',alt:'Outdoor music event clip',label:'On Air'},
  {type:'photo',src:'/moments-dj.webp',alt:'Illustrative photograph of a DJ mixing desk',label:'Behind the sound'},
  {type:'video',src:'/oops-stage.mp4',poster:'/moments-concert-poster.webp',alt:'Concert stage and lighting clip',label:'Live energy'},
  {type:'photo',src:'/moments-crowd.webp',alt:'Illustrative photograph of a concert audience',label:'The crowd'},
@@ -622,9 +623,9 @@ if(matchMedia('(pointer:fine)').matches&&!still){
 $('#contact-form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button[type=submit]'),s=$('#sent');if(b.disabled)return;b.disabled=true;s.hidden=false;s.textContent='Sending…';try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw Error();s.textContent='Sent. Thanks for reaching out!';f.reset()}catch{s.textContent='Unable to send. Please try again or email us.'}finally{b.disabled=false}});
 </script>
 <script id="on-air-controller">
-(()=>{const src='/oops-on-air.mp4',intro=document.getElementById('oops-intro'),iv=document.getElementById('intro-video'),air=document.getElementById('air-video'),toggle=document.getElementById('air-toggle'),home=document.getElementById('home'),motion=matchMedia('(prefers-reduced-motion: reduce)');let visible=false,manualPause=motion.matches,opening=false,finishing=false,timer;
+(()=>{const src='/oops-on-air.mp4',airSrc='/oops-new-moment.mp4',intro=document.getElementById('oops-intro'),iv=document.getElementById('intro-video'),air=document.getElementById('air-video'),toggle=document.getElementById('air-toggle'),home=document.getElementById('home'),motion=matchMedia('(prefers-reduced-motion: reduce)');let visible=false,manualPause=motion.matches,opening=false,finishing=false,timer;
 const icon=()=>{toggle.textContent=air.paused?'▶':'Ⅱ';toggle.setAttribute('aria-label',air.paused?'Play animation':'Pause animation')};
-function sync(){if(visible&&home.classList.contains('on')&&!opening&&!manualPause&&!document.hidden){if(!air.hasAttribute('src'))air.src=src;air.muted=true;air.play().catch(icon)}else air.pause();icon()}
+function sync(){if(visible&&home.classList.contains('on')&&!opening&&!manualPause&&!document.hidden){if(!air.hasAttribute('src'))air.src=airSrc;air.muted=true;air.play().catch(icon)}else air.pause();icon()}
 air.addEventListener('play',icon);air.addEventListener('pause',icon);air.addEventListener('error',()=>{air.style.visibility='hidden';toggle.hidden=true});
 toggle.addEventListener('click',()=>{manualPause=!air.paused;sync()});
 if('IntersectionObserver'in window){new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.2}).observe(air.parentElement)}else{visible=true}
