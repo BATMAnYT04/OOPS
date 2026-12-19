@@ -608,7 +608,11 @@ const MEDIA=[
  {type:'video',src:'/moments-new-3.mp4',poster:'/moments-new-3.webp',alt:'Live percussion performance',label:'Live percussion'}
 ];
 /* text, name, event. Set sample:false (or remove it) once the quote is real. */
-const TESTIMONIALS=[]; // Add genuine approved guest quotes here.
+const TESTIMONIALS=[
+ {text:"The event was outstanding and smooth",name:"Anonymous guest"},
+ {text:"Atmosphere and food were really great",name:"Anonymous guest"},
+ {text:"Managers were very humble",name:"Anonymous guest"}
+];
 
 const lb=$('#lightbox'),lbBody=$('#lb-body');
 function closeLb(){lb.close();lbBody.replaceChildren()}
@@ -643,7 +647,7 @@ MEDIA.filter(m=>m.src).forEach(m=>{
 TESTIMONIALS.filter(t=>!t.sample).forEach(t=>{
   const f=document.createElement('figure');f.className='q';
   const q=document.createElement('blockquote');q.textContent='\u201C'+t.text+'\u201D';
-  const c=document.createElement('figcaption');const n=document.createElement('span');n.textContent=t.name+' · '+t.event;c.append(n);
+  const c=document.createElement('figcaption');const n=document.createElement('span');n.textContent=[t.name,t.event].filter(Boolean).join(' · ');c.append(n);
   if(t.sample){const g=document.createElement('span');g.className='badge';g.textContent='Sample';c.append(g)}
   f.append(q,c);$('#quotes').append(f);
 });
