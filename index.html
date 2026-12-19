@@ -274,6 +274,48 @@ body.intro-open{overflow:hidden}
 #gallery .play{top:.65rem;right:.65rem;bottom:auto;left:auto;z-index:2;border:1px solid #fff5}
 #gallery .moment-label{position:absolute;bottom:.7rem;left:.65rem;right:.65rem;z-index:2;font:700 clamp(.76rem,1.7vw,.94rem) var(--body);color:#fff;text-shadow:0 1px 6px #000}
 @media(max-width:700px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}#gallery .m{border-radius:14px}.tile.hero.clean-hero{min-height:21rem}}
+</style>
+<style id="app-hero-design">
+/* Static editorial image, with native-app spacing and accessible controls. */
+#home{padding-top:.5rem}
+#home .bento{gap:12px}
+.tile.hero.app-hero{background:#0b111a;border:1px solid #52607970;min-height:clamp(350px,44vw,475px);padding:clamp(20px,3.6vw,40px);border-radius:30px;isolation:isolate;gap:24px;justify-content:space-between;box-shadow:0 14px 40px #0005}
+.app-hero .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 52%;opacity:.94;filter:saturate(.72);z-index:-3}
+.app-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#071018f5 0%,#071018dd 24%,#07101884 48%,#07101812 100%),linear-gradient(0deg,#050911b5 0%,transparent 52%);pointer-events:none}
+.app-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,#a3d5ff24,transparent 45%);pointer-events:none}
+.app-hero .hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.app-hero .hero-location{font:700 .77rem var(--body);letter-spacing:.04em;color:#f7faff;border:1px solid #ffffff3a;border-radius:999px;padding:8px 13px;background:#10192473;backdrop-filter:blur(12px)}
+.hero.app-hero .logo-btn{position:relative;inset:auto;width:56px;height:56px;border:1px solid #ffffff45;border-radius:18px;background:#1019249c;backdrop-filter:blur(12px);display:grid;place-items:center}
+.hero.app-hero .logo-btn img{width:39px;height:39px;object-fit:contain;transform:none}
+.hero.app-hero .logo-btn:hover img{transform:rotate(-7deg) scale(1.04)}
+.app-hero .hero-content{position:relative;display:grid;justify-items:start;gap:16px;min-width:0}
+.hero.app-hero h1{font-size:clamp(4.2rem,9.6vw,7.5rem);line-height:.86;letter-spacing:-.075em;color:#f5faff;background:none;text-wrap:balance;text-shadow:0 2px 26px #0a152440}
+.app-hero h1 span{color:#b9dcff}
+.hero.app-hero p{color:#d4e2ef;font-size:clamp(.92rem,1.65vw,1.15rem);max-width:31ch}
+.app-hero .hero-primary{display:inline-flex;align-items:center;gap:34px;justify-content:space-between;min-height:52px;padding:10px 13px 10px 19px;border-radius:15px;background:#e3f1ff;color:#0b1726;font:800 .92rem var(--body);text-decoration:none;box-shadow:0 5px 18px #0004;transition:background .2s,transform .2s}
+.app-hero .hero-primary span{display:grid;place-items:center;background:#162738;color:#fff;border-radius:9px;width:32px;height:32px;font-size:1.1rem}
+.app-hero .hero-primary:hover{background:#fff;transform:translateY(-2px)}
+.app-hero .hero-primary:active{transform:scale(.98)}
+.app-hero .burst{z-index:5}
+@media(min-width:861px){#home-pavo,.tile.on-air{aspect-ratio:auto;min-height:235px}}
+@media(max-width:860px){.tile.hero.app-hero{min-height:clamp(365px,64vw,470px)}}
+@media(max-width:700px){
+  #home{padding-top:5px}
+  .tile.hero.app-hero{min-height:clamp(380px,114vw,480px);border-radius:25px;padding:18px;gap:24px}
+  .app-hero .hero-photo{object-position:60% 42%}
+  .app-hero::before{background:linear-gradient(0deg,#080e16 0%,#080e16ed 24%,#080e1675 53%,#080e1624 81%,#080e1660 100%)}
+  .hero.app-hero h1{font-size:clamp(3.55rem,15.2vw,6rem);line-height:.9;letter-spacing:-.065em}
+  .app-hero .hero-content{gap:13px}
+  .hero.app-hero p{max-width:30ch}
+  .app-hero .hero-primary{width:100%}
+  .hero.app-hero .logo-btn{width:48px;height:48px;border-radius:15px}
+  .hero.app-hero .logo-btn img{width:34px;height:34px}
+  .top .wrap{height:58px}
+  .dock{border-radius:24px;gap:4px;background:#101218e8;border-color:#343b45;box-shadow:0 10px 35px #0009}
+  .dock a{border-radius:18px}
+  .dock a[aria-current="page"]{background:#d9eaff;color:#142033}
+}
+@media(max-width:360px){.tile.hero.app-hero{padding:15px;min-height:365px}.hero.app-hero h1{font-size:3.45rem}}
 </style></head>
 <body>
 <dialog id="oops-intro" aria-label="OOPS! welcome animation"><div class="intro-stage" aria-hidden="true"><video id="intro-video" muted playsinline preload="none" aria-hidden="true"></video><img class="intro-showtime" src="/oops-showtime.webp" alt="" width="736" height="1308"></div><div class="intro-brand"><strong>OOPS!</strong><span>Where you at?</span></div><button type="button" class="intro-skip" autofocus>Skip intro</button><div class="intro-progress" aria-hidden="true"></div></dialog>
@@ -286,22 +328,26 @@ body.intro-open{overflow:hidden}
 <main id="main" class="wrap">
 
 <section class="screen" id="home" aria-label="Home">
-  <div class="ticker" aria-hidden="true"><div class="track"><span>WHERE YOU AT?</span><span class="star" aria-hidden="true">✺</span><span>OOPS!</span><span class="star" aria-hidden="true">✺</span><span>NOT YOUR USUAL PLANS</span><span class="star" aria-hidden="true">✺</span><span>OOPS! EVENTS</span><span class="star" aria-hidden="true">✺</span><span>DELHI NCR</span><span class="star" aria-hidden="true">✺</span><span>WHERE YOU AT?</span><span class="star" aria-hidden="true">✺</span><span>OOPS!</span><span class="star" aria-hidden="true">✺</span><span>NOT YOUR USUAL PLANS</span><span class="star" aria-hidden="true">✺</span><span>OOPS! EVENTS</span><span class="star" aria-hidden="true">✺</span><span>DELHI NCR</span><span class="star" aria-hidden="true">✺</span></div></div>
   <div class="bento">
-    <div class="tile hero clean-hero s4 r2">
-      <button class="logo-btn" type="button" id="shout" aria-label="Make the logo shout"><img src="/favicon.png" alt="" width="132" height="132"></button>
-      <span class="hint" aria-hidden="true">tap it</span>
-      <div><span class="sticker">wya?</span>
-      <h1 style="margin-top:.8rem">Where<br>you at?</h1></div>
-      <p>Afterparties, concerts and private celebrations across Delhi NCR. Not your usual plans.</p>
+    <div class="tile hero app-hero s6">
+      <img class="hero-photo" src="/concert-hero.webp" alt="" fetchpriority="high" decoding="async">
+      <div class="hero-top">
+        <span class="hero-location">Delhi NCR</span>
+        <button class="logo-btn" type="button" id="shout" aria-label="Animate the OOPS! logo"><img src="/favicon.png" alt="" width="56" height="56"></button>
+      </div>
+      <div class="hero-content">
+        <h1>Where<br>you at<span>?</span></h1>
+        <p>Music, people and unexpected stories.</p>
+        <a class="hero-primary" href="#moments">View moments <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
-    <a class="tile violet s2" id="home-pavo" href="#events">
+    <a class="tile violet s3" id="home-pavo" href="#events">
       <span class="tag">Next up</span>
       <div><div class="big" id="days">—</div><div class="lab" id="days-lab">Checking events</div></div>
       <h2 id="home-event-name">Discover events.</h2>
       <span class="arrow" aria-hidden="true">↗</span>
     </a>
-    <article class="tile on-air s2" aria-label="OOPS! On Air">
+    <article class="tile on-air s3" aria-label="OOPS! On Air">
       <video id="air-video" muted playsinline loop preload="none" aria-hidden="true"></video>
       <div class="air-copy"><h2>ON AIR.</h2><p>The OOPS! energy.</p></div>
       <button class="air-toggle" type="button" id="air-toggle" aria-label="Play animation">▶</button>
