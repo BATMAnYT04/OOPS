@@ -362,9 +362,10 @@ body.intro-open{overflow:hidden}
 .moments-heading .sub{margin:0}
 .moments-toggle{border:1px solid #ffffff24;background:#18191d;color:#e9ebee;border-radius:12px;padding:10px 12px;font:700 .8rem var(--body);min-height:42px;cursor:pointer;white-space:nowrap}
 .moments-toggle:hover{background:#292b30}
+#gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
 #gallery .m{aspect-ratio:9/16}
 #gallery .m video{object-fit:cover;background:#101010}
-@media(max-width:700px){#gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.moments-heading{margin-top:2rem}.moments-toggle{font-size:.75rem;padding:8px 10px}#gallery .moment-label{font-size:clamp(.59rem,2.4vw,.75rem);line-height:1.2}}
+@media(max-width:700px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.moments-heading{margin-top:2rem}.moments-toggle{font-size:.75rem;padding:8px 10px}#gallery .moment-label{font-size:clamp(.59rem,2.4vw,.75rem);line-height:1.2}}
 </style><style id="home-color-doodles">
 /* Original app card arrangement, with distinct colourful motifs. */
 #home .bento{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
@@ -736,7 +737,8 @@ $('#shout').onclick=()=>{
    Leave src empty to show a placeholder tile.
    size: '' (normal), 'tall' or 'wide'. Videos can have a poster image. */
 const MEDIA=[
- {type:'video',src:'/moments-new-1.mp4',poster:'/moments-new-1.webp',alt:'Golden stage lighting and performer',label:'Stage lights'},
+ {type:'video',src:'/pavo-recap-1.mp4',poster:'/pavo-recap-1.webp',alt:'PAVO live performance and crowd',label:'PAVO highlights'},
+ {type:'video',src:'/pavo-recap-2.mp4',poster:'/pavo-recap-2.webp',alt:'PAVO dance floor under red lights',label:'PAVO dance floor'},
  {type:'video',src:'/moments-new-2.mp4',poster:'/moments-new-2.webp',alt:'Music event atmosphere',label:'The atmosphere'},
  {type:'video',src:'/moments-new-3.mp4',poster:'/moments-new-3.webp',alt:'Live percussion performance',label:'Live percussion'}
 ];
