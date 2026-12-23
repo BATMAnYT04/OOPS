@@ -186,19 +186,20 @@ html,body{overflow-x:clip}
 .plans-section-title{font:800 clamp(1.25rem,3vw,1.8rem)/1.1 var(--display);letter-spacing:-.04em;margin:0 0 .65rem}
 .past-events{margin-top:clamp(1.5rem,4vw,3rem);padding-top:clamp(1.25rem,3vw,2rem);border-top:1px solid var(--line);scroll-margin-top:5rem}
 .past-heading{margin-bottom:16px}.past-heading p{color:var(--mute);font-size:.88rem}
-.past-card{display:grid;grid-template-columns:minmax(0,39%) minmax(0,1fr);min-height:225px;background:#17181c;border:1px solid var(--line);border-radius:20px;overflow:hidden;color:var(--txt);text-decoration:none;transition:border-color .2s,transform .2s}
-.past-card:hover,.past-card:focus-visible{border-color:#d7b8f3;transform:translateY(-2px)}
-.past-media{position:relative;min-height:225px;background:#21151f;overflow:hidden}
+.past-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.past-card,.past-card-grid #past-more .catalogue-card{display:flex;flex-direction:column;min-width:0;width:100%;background:#17181c;border:1px solid var(--line);border-radius:19px;overflow:hidden;color:var(--txt);text-decoration:none;transition:border-color .2s,transform .2s}
+.past-card:hover,.past-card:focus-visible,.past-card-grid #past-more .catalogue-card:hover{border-color:#d7b8f3;transform:translateY(-2px)}
+.past-media,.past-card-grid #past-more .listing-media{position:relative;aspect-ratio:4/5;min-height:0!important;min-width:0;background:#101014;overflow:hidden;border:0;border-bottom:1px solid var(--line)}
 .past-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
-.past-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,#17181c44);pointer-events:none}
-.past-body{padding:clamp(15px,3vw,30px);display:flex;align-items:flex-start;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+.past-body,.past-card-grid #past-more .listing-body{padding:clamp(11px,1.8vw,19px);display:flex;align-items:flex-start;flex-direction:column;gap:8px;min-width:0}
 .past-status{display:inline-flex;align-items:center;gap:7px;color:#c9e1b7;font-size:.73rem;font-weight:700}
 .past-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#b8f178}
-.past-body h3{font:800 clamp(2rem,6vw,4.5rem)/.95 var(--display);letter-spacing:-.07em;color:#f4f4f5}
-.past-meta{font-size:.88rem;color:var(--mute);line-height:1.5}
-.past-link{display:flex;align-items:center;gap:15px;color:#e7d1fc;font-weight:800;font-size:.86rem;margin-top:5px}
-#past-more:not(:empty){margin-top:14px}
-@media(max-width:700px){.past-card{grid-template-columns:minmax(0,40%) minmax(0,1fr);min-height:180px;border-radius:15px}.past-media{min-height:180px}.past-body{gap:8px;padding:13px}.past-meta{font-size:.75rem}.past-link{font-size:.79rem;gap:7px}}
+.past-body h3{font:800 clamp(1.65rem,3.7vw,2.7rem)/.95 var(--display);letter-spacing:-.06em;color:#f4f4f5}
+.past-meta{font-size:.84rem;color:var(--mute);line-height:1.5;overflow-wrap:anywhere}
+.past-link{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;color:#e7d1fc;font-weight:800;font-size:.85rem;margin-top:6px}
+.past-card-grid #past-more:not(:empty){display:contents;margin:0}
+@media(max-width:700px){.past-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.past-card,.past-card-grid #past-more .catalogue-card{border-radius:13px}.past-body,.past-card-grid #past-more .listing-body{gap:7px;padding:11px}.past-meta{font-size:.73rem}.past-link{font-size:.77rem}.past-body h3{font-size:1.6rem}}
+@media(max-width:320px){.past-card-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.past-card{transition:none}.past-card:hover{transform:none}}
 </style><style id="pavo-archive-style">
 .past-media:has(img[data-original-poster="true"]){background:#101014}
@@ -612,6 +613,7 @@ body.intro-open{overflow:hidden}
   <aside class="next-listing"><div><h2>Next drop.</h2><p>New experiences are in development.</p></div><a class="btn alt" href="https://www.instagram.com/oopswya/" target="_blank" rel="noopener noreferrer">Follow updates ↗</a></aside>
   <section class="past-events" id="the-past" aria-labelledby="past-title">
     <div class="past-heading"><h2 class="plans-section-title" id="past-title">THE PAST.</h2><p>The events we’ve shared.</p></div>
+    <div class="past-card-grid">
     <a class="past-card" href="#pavo-archive" aria-label="Open PAVO event archive">
       <div class="past-media"><img data-pavo-archive-poster src="/pavo-recap-1.webp" alt="PAVO event cover" loading="lazy" decoding="async"></div>
       <div class="past-body">
@@ -622,6 +624,7 @@ body.intro-open{overflow:hidden}
       </div>
     </a>
     <div class="event-list" id="past-more"></div>
+    </div>
   </section>
 </section>
 <section class="screen" id="pavo-archive" aria-labelledby="pavo-archive-title">
