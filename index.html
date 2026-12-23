@@ -200,6 +200,26 @@ html,body{overflow-x:clip}
 #past-more:not(:empty){margin-top:14px}
 @media(max-width:700px){.past-card{grid-template-columns:minmax(0,40%) minmax(0,1fr);min-height:180px;border-radius:15px}.past-media{min-height:180px}.past-body{gap:8px;padding:13px}.past-meta{font-size:.75rem}.past-link{font-size:.79rem;gap:7px}}
 @media(prefers-reduced-motion:reduce){.past-card{transition:none}.past-card:hover{transform:none}}
+</style><style id="pavo-archive-style">
+.past-media:has(img[data-original-poster="true"]){background:#101014}
+.past-media img[data-original-poster="true"]{object-fit:contain;object-position:center;padding:8px}
+.past-media:has(img[data-original-poster="true"])::after{display:none}
+.archive-hero{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);align-items:center;gap:clamp(18px,4vw,48px);padding:clamp(14px,3vw,30px);border:1px solid var(--line);background:#17181c;border-radius:22px}
+.archive-poster{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:4/5;background:#0c0c10;border:1px solid var(--line);padding:8px;border-radius:14px;overflow:hidden;cursor:zoom-in}
+.archive-poster img{width:100%;height:100%;object-fit:contain;min-height:0;position:absolute;inset:0}
+.archive-poster-expand{position:absolute;right:8px;bottom:8px;background:#09080de8;border:1px solid #fff5;color:#fff;border-radius:8px;padding:7px 11px;font-size:1.15rem}
+.archive-intro{min-width:0;display:grid;gap:12px;justify-items:start}.archive-intro .title{margin:0;font-size:clamp(3rem,8vw,6.4rem);line-height:.91;letter-spacing:-.075em}
+.archive-intro p{color:var(--mute);line-height:1.6;max-width:45ch}.archive-date{font-weight:700;font-size:.95rem}
+.archive-heading{margin:clamp(28px,5vw,48px) 0 15px;display:grid;gap:6px}.archive-heading h2{font:800 clamp(1.2rem,3.6vw,1.8rem)/1.1 var(--display);letter-spacing:-.03em}.archive-heading p{font-size:.85rem;color:var(--mute)}
+.archive-collage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:12px}.archive-collage[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}
+.archive-tile{position:relative;display:block;min-width:0;aspect-ratio:4/5;padding:0;border:1px solid var(--line);border-radius:16px;background:#15151a;overflow:hidden;cursor:pointer;color:#fff;text-align:left}
+.archive-tile.tall{aspect-ratio:9/16}.archive-tile.wide{grid-column:span 2;aspect-ratio:16/9}.archive-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.archive-tile:hover img{transform:scale(1.035)}.archive-tile:focus-visible{outline:2px solid #e7d1fc;outline-offset:3px}
+.archive-tile::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#0009);pointer-events:none}
+.archive-tile-label{position:absolute;left:12px;right:12px;bottom:12px;color:#fff;font-size:.86rem;font-weight:700;z-index:1;text-shadow:0 1px 5px #000}
+.archive-play{position:absolute;display:grid;place-items:center;top:10px;right:10px;width:38px;height:38px;background:#111b;border:1px solid #fff7;border-radius:50%;font-size:.85rem;z-index:1}
+@media(max-width:700px){.archive-hero{grid-template-columns:minmax(0,39%) minmax(0,1fr);gap:12px;padding:12px;border-radius:16px}.archive-intro{gap:8px}.archive-intro .title{font-size:clamp(2rem,9vw,4rem)}.archive-intro p{font-size:.78rem}.archive-collage{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.archive-tile{border-radius:11px}.archive-tile-label{font-size:.75rem;left:8px;right:8px;bottom:9px}.archive-play{width:32px;height:32px;top:7px;right:7px}}
+@media(prefers-reduced-motion:reduce){.archive-tile img{transition:none}.archive-tile:hover img{transform:none}}
 </style><style id="shopping-flow">
 .catalogue-card{text-decoration:none;grid-template-columns:minmax(140px,25%) minmax(0,1fr);align-items:stretch;transition:border-color .18s,background .18s}.catalogue-card:hover,.catalogue-card:focus-visible{border-color:var(--pearl);background:#1b132a}.catalogue-card .listing-media{min-height:214px}.catalogue-card .listing-body{gap:6px;padding:18px 20px}.catalogue-card h2{font-size:clamp(1.4rem,3vw,2.25rem)}.catalogue-meta{font-size:.85rem;color:var(--mute);line-height:1.35;overflow-wrap:anywhere}.catalogue-card .listing-price strong{font-size:clamp(1.5rem,3vw,2.05rem)}.card-open{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:auto;font-size:.85rem;font-weight:800;color:var(--pearl);padding-top:8px}.card-open span{font-size:1.2rem}
 .detail-back{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;font-weight:700;text-decoration:none;color:var(--pearl);margin:8px 0 12px}.detail-loading{padding:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--mute)}.detail-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}.detail-media{min-height:0;aspect-ratio:4/5;border:1px solid var(--line);border-radius:20px}.detail-media img{object-fit:contain}.detail-media .listing-art{font-size:clamp(2.4rem,7vw,5rem)}.poster-zoom{position:absolute;bottom:11px;right:11px;z-index:3;border:1px solid #ffffff55;background:#09080de8;color:#fff;border-radius:10px;padding:10px 12px;min-height:44px;font:700 .8rem var(--body);cursor:pointer}.detail-body{min-width:0;display:flex;flex-direction:column;gap:12px;padding:8px 0}.detail-body h1{font-size:clamp(2.4rem,5.4vw,4.7rem);line-height:1;overflow-wrap:anywhere}.detail-body .listing-price strong{font-size:clamp(2rem,4vw,3rem)}.detail-pass-types{font-size:.85rem;color:var(--mute);line-height:1.5}.detail-actions{display:grid;grid-template-columns:1fr;gap:8px;max-width:460px;margin:5px 0}.detail-actions .btn{display:flex;align-items:center;justify-content:center;gap:22px;border-radius:10px;min-height:50px;padding:12px 15px;font-size:1rem}.detail-facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;display:grid;gap:12px}.detail-facts>div{display:flex;flex-direction:column;gap:3px}.detail-facts span{font-size:.72rem;text-transform:uppercase;color:var(--mute);font-weight:700}.detail-facts strong{font-size:.95rem;overflow-wrap:anywhere}.detail-about{padding-top:10px}.detail-about h2{font-size:1.5rem;margin-bottom:10px}.detail-about p{white-space:pre-line;color:var(--mute);line-height:1.65;overflow-wrap:anywhere}
@@ -592,17 +612,34 @@ body.intro-open{overflow:hidden}
   <aside class="next-listing"><div><h2>Next drop.</h2><p>New experiences are in development.</p></div><a class="btn alt" href="https://www.instagram.com/oopswya/" target="_blank" rel="noopener noreferrer">Follow updates ↗</a></aside>
   <section class="past-events" id="the-past" aria-labelledby="past-title">
     <div class="past-heading"><h2 class="plans-section-title" id="past-title">THE PAST.</h2><p>The events we’ve shared.</p></div>
-    <a class="past-card" href="#moments" aria-label="View PAVO event moments">
-      <div class="past-media"><img src="/pavo-recap-1.webp" alt="PAVO live performance and crowd" loading="lazy" decoding="async"></div>
+    <a class="past-card" href="#pavo-archive" aria-label="Open PAVO event archive">
+      <div class="past-media"><img data-pavo-archive-poster src="/pavo-recap-1.webp" alt="PAVO event cover" loading="lazy" decoding="async"></div>
       <div class="past-body">
         <span class="past-status">Completed</span>
         <h3>PAVO.</h3>
         <p class="past-meta"><time datetime="2026-12-22">22 December 2026</time><span aria-hidden="true"> · </span>Guilty, Noida</p>
-        <span class="past-link">View moments <span aria-hidden="true">↗</span></span>
+        <span class="past-link">View archive <span aria-hidden="true">↗</span></span>
       </div>
     </a>
     <div class="event-list" id="past-more"></div>
   </section>
+</section>
+<section class="screen" id="pavo-archive" aria-labelledby="pavo-archive-title">
+  <a href="#the-past" class="detail-back">← The Past</a>
+  <header class="archive-hero">
+    <button type="button" id="archive-poster-zoom" class="archive-poster" aria-label="View PAVO event poster">
+      <img data-pavo-archive-poster src="/pavo-recap-1.webp" alt="PAVO event cover" decoding="async">
+      <span class="archive-poster-expand" aria-hidden="true">↗</span>
+    </button>
+    <div class="archive-intro">
+      <span class="past-status">Completed</span>
+      <h1 class="title" id="pavo-archive-title">PAVO.</h1>
+      <p class="archive-date"><time datetime="2026-12-22">22 December 2026</time> · Guilty, Noida</p>
+      <p>Relive PAVO through the photos and videos from the event.</p>
+    </div>
+  </header>
+  <div class="archive-heading"><h2>PHOTO &amp; VIDEO COLLAGE.</h2><p id="archive-media-status" role="status">More photos and videos coming soon.</p></div>
+  <div class="archive-collage" id="pavo-collage" aria-label="PAVO photos and videos"></div>
 </section>
 <section class="screen" id="event-detail" aria-label="Event details">
   <a href="#events" class="detail-back">← All events</a>
@@ -698,15 +735,15 @@ const vibes=[
 ];
 
 /* screens (hash routing, old anchors still work) */
-const alias={'about':'home','reach-out':'contact','what-we-do':'vibes','pavo':'event-detail','gallery':'home','photos':'home','moments':'home','archive':'home','testimonials':'home','play':'home','passes':'events'};
-const screens=['home','events','event-detail','vibes','contact'];
+const alias={'about':'home','reach-out':'contact','what-we-do':'vibes','pavo':'event-detail','the-past':'events','gallery':'home','photos':'home','moments':'home','archive':'home','testimonials':'home','play':'home','passes':'events'};
+const screens=['home','events','event-detail','pavo-archive','vibes','contact'];
 function route(){
   let target=location.hash.slice(1)||'home', h=target.startsWith('event/')?'event-detail':alias[target]||target;
   if(!screens.includes(h))h='home';
   screens.forEach(id=>$('#'+id).classList.toggle('on',id===h));
-  document.querySelectorAll('.dock a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+(h==='event-detail'?'events':h))||a.removeAttribute('aria-current'));
-  document.querySelectorAll('.dock a').forEach(a=>{if(a.hash==='#'+(h==='event-detail'?'events':h))a.setAttribute('aria-current','page')});
-  if(['gallery','photos','moments','archive','testimonials'].includes(target)){requestAnimationFrame(()=>$('#'+(target==='testimonials'?'testimonials':'moments')).scrollIntoView({block:'start'}))}else scrollTo(0,0);
+  document.querySelectorAll('.dock a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+(['event-detail','pavo-archive'].includes(h)?'events':h))||a.removeAttribute('aria-current'));
+  document.querySelectorAll('.dock a').forEach(a=>{if(a.hash==='#'+(['event-detail','pavo-archive'].includes(h)?'events':h))a.setAttribute('aria-current','page')});
+  if(target==='the-past'){requestAnimationFrame(()=>$('#the-past').scrollIntoView({block:'start'}))}else if(['gallery','photos','moments','archive','testimonials'].includes(target)){requestAnimationFrame(()=>$('#'+(target==='testimonials'?'testimonials':'moments')).scrollIntoView({block:'start'}))}else scrollTo(0,0);
 }
 addEventListener('hashchange',route);route();
 
@@ -786,6 +823,28 @@ function closeLb(){lb.close();lbBody.replaceChildren()}
 $('#lb-close').onclick=closeLb;
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 lb.addEventListener('close',()=>lbBody.replaceChildren());
+/* PAVO event archive — add original event photos and clips here. */
+const PAVO_ARCHIVE_MEDIA=[
+ ...MEDIA.filter(m=>m.src.startsWith('/pavo-recap-')).map(m=>({...m,size:'tall'}))
+];
+const archiveCollage=$('#pavo-collage');
+archiveCollage.dataset.count=String(PAVO_ARCHIVE_MEDIA.length);
+function openArchiveMedia(m){
+ const media=document.createElement(m.type==='video'?'video':'img');
+ media.src=m.src;
+ if(m.type==='video'){media.controls=true;media.playsInline=true;media.muted=true;media.autoplay=true;media.poster=m.poster||''}
+ else{media.alt=m.alt||m.label||'PAVO event photo'}
+ lbBody.replaceChildren(media);lb.showModal();
+}
+PAVO_ARCHIVE_MEDIA.forEach(m=>{
+ const tile=document.createElement('button');tile.type='button';tile.className='archive-tile '+(m.size||'');tile.setAttribute('aria-label',(m.type==='video'?'Play ':'View ')+(m.label||m.alt||'PAVO moment'));
+ const img=document.createElement('img');img.src=m.type==='video'?m.poster:m.src;img.alt='';img.loading='lazy';img.decoding='async';tile.append(img);
+ if(m.type==='video'){const play=document.createElement('span');play.className='archive-play';play.textContent='▶';play.setAttribute('aria-hidden','true');tile.append(play)}
+ if(m.label){const label=document.createElement('span');label.className='archive-tile-label';label.textContent=m.label;tile.append(label)}
+ tile.onclick=()=>openArchiveMedia(m);archiveCollage.append(tile);
+});
+$('#archive-poster-zoom').onclick=()=>{const img=$('#archive-poster-zoom img');openArchiveMedia({type:'photo',src:img.currentSrc||img.src,alt:img.alt})};
+
 const galleryMotion=matchMedia('(prefers-reduced-motion: reduce)'),galleryToggle=$('#moments-toggle'),galleryState=new Map();
 let galleryPaused=galleryMotion.matches;
 const syncClips=()=>{for(const [v,visible] of galleryState){if(visible&&!galleryPaused&&!document.hidden&&!lb.open&&$('#home').classList.contains('on')){v.play().catch(()=>{})}else v.pause()}galleryToggle.textContent=galleryPaused?'Play clips':'Pause clips'};
@@ -862,6 +921,9 @@ function passList(){const f=document.createDocumentFragment(),h=element('h2','Ch
 pbtn.onclick=()=>{if(selectedEvent()?.id!==current?.id||!current||isPast(current)||current.status!=='published'||current.sales_status!=='open'||!passes.length)return;const f=$('rules-t').content.cloneNode(true),old=f.querySelector('.acts');old.remove();const label=element('label',null,'entry-check'),check=element('input');check.type='checkbox';label.append(check,element('span','I have read and understood the entry terms and conditions.'));const go=element('button','Continue to passes','btn');go.type='button';go.disabled=true;check.onchange=()=>go.disabled=!check.checked;go.onclick=()=>{if(selectedEvent()?.id===current?.id&&current&&!isPast(current)&&current.status==='published'&&current.sales_status==='open'&&passes.length)passList();else $('sheet').close()};const close=element('button','Cancel','btn alt');close.type='button';close.dataset.close='';const acts=element('div',null,'acts');acts.append(go,close);f.append(label,acts);$('sheet-body').replaceChildren(f);$('sheet').showModal()};
 function setPoster(media,img,url){try{const u=url?new URL(url,location.origin):null;if(u?.protocol==='https:'&&img.src===u.href&&media.classList.contains('has-poster')){if(img.id==='detail-poster')$('poster-zoom').hidden=false;return}img.hidden=true;media.classList.remove('has-poster');img.removeAttribute('src');if(u?.protocol!=='https:')return;img.onload=()=>{img.hidden=false;media.classList.add('has-poster');if(img.id==='detail-poster')$('poster-zoom').hidden=false};img.onerror=()=>{img.hidden=true;media.classList.remove('has-poster');if(img.id==='detail-poster')$('poster-zoom').hidden=true};img.src=u.href}catch{img.hidden=true;media.classList.remove('has-poster');if(img.id==='detail-poster')$('poster-zoom').hidden=true}}
 const others=$('live-more');let events=[],allTypes=[],loaded=false,loadError='';
+/* Reuse the exact poster_url from the original PAVO listing. Keep a real clip cover if unavailable. */
+function setArchivePoster(url){if(!url)return;try{const u=new URL(url,location.origin);if(u.protocol!=='https:')return;document.querySelectorAll('[data-pavo-archive-poster]').forEach(img=>{if(img.dataset.originalPoster==='true'&&img.src===u.href)return;const candidate=new Image();candidate.onload=()=>{img.src=u.href;img.alt='Original PAVO event poster';img.dataset.originalPoster='true'};candidate.src=u.href})}catch{}}
+
 const shortDate=d=>{try{return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric'}).format(new Date(d))}catch{return 'Date to be announced'}};
 const safeWhen=d=>{try{return when(d)}catch{return 'To be announced'}};
 const eventDay=d=>{const t=new Date(d).getTime();return Number.isFinite(t)?new Date(t+19800000).toISOString().slice(0,10):null};
@@ -875,7 +937,7 @@ $('detail-enquire').addEventListener('click',()=>{const e=selectedEvent();if(!e)
 $('poster-zoom').onclick=()=>{const img=$('detail-poster');if(img.hidden||!img.src)return;const full=element('img');full.src=img.src;full.alt=img.alt;$('lb-body').replaceChildren(full);$('lightbox').showModal()};
 function unavailable(message){loaded=true;loadError=message;events=[];allTypes=[];current=null;passes=[];event.hidden=true;pbtn.hidden=true;$('pavo-price').hidden=true;others.replaceChildren();$('past-more').replaceChildren();$('event-status').textContent=message;$('home-event-name').textContent='Discover events.';$('home-pavo').href='#events';$('days').textContent='—';$('days-lab').textContent='Event updates';$('status').textContent='Event updates';renderDetail()}
 function catalogueCard(e){const f=eventInfo(e),a=element('a',null,'event-listing catalogue-card');a.href='#event/'+encodeURIComponent(e.id);a.setAttribute('aria-label','Open '+(e.name||'event')+' details');a.title=e.name||'Event details';const media=element('div',null,'listing-media'),art=element('div',e.name||'OOPS!','listing-art'),img=element('img');art.setAttribute('aria-hidden','true');img.alt='';img.hidden=true;media.append(art,img);setPoster(media,img,e.poster_url);const info=element('div',null,'listing-body');info.append(element('div','OOPS! · Event','listing-brand'),element('h2',e.name),element('p',shortDate(e.event_date),'catalogue-meta'),element('p',e.venue||'Venue to be announced','catalogue-meta catalogue-venue'));if(f.prices.length){const price=element('div',null,'listing-price');price.append(element('span','From','listing-from'),element('strong',money(Math.min(...f.prices))),element('span',' / pass','listing-unit'));info.append(price)}const status=element('p',f.status,'listing-availability');status.dataset.state=f.state;info.append(status);const open=element('div','View event','card-open');const arrow=element('span','↗');arrow.setAttribute('aria-hidden','true');open.append(arrow);info.append(open);a.append(media,info);return a}
-async function refresh(){try{const es=await get('events?select=id,name,description,venue,event_date,poster_url,status,sales_status&status=in.(published,sold_out)&order=event_date.asc');const p=es.find(e=>/^pavo\b/i.test(e.name)),upcoming=es.filter(e=>!isPast(e)),past=es.filter(isPast);let types=[];if(upcoming.some(e=>e.status==='published'&&e.sales_status==='open')){try{types=await get('ticket_types?select=event_id,name,price&active=eq.true')}catch{types=[]}}events=es;allTypes=types;loaded=true;loadError='';current=p||null;passes=types.filter(t=>t.event_id===p?.id);event.hidden=!p||isPast(p);$('event-status').textContent=upcoming.length?upcoming.length+' upcoming event'+(upcoming.length===1?'':'s'):'No upcoming events right now.';if(p&&!isPast(p)){const f=eventInfo(p);$('listing-pavo-name').textContent=p.name;event.setAttribute('aria-label','Open '+p.name+' event details');event.title=p.name;$('card-pavo-date').textContent=shortDate(p.event_date);$('card-pavo-venue').textContent=p.venue||'Venue to be announced';updatePrice($('pavo-price'),$('pavo-min-price'),f.prices);$('pavo-availability').textContent=f.status;$('pavo-availability').dataset.state=f.state;$('home-event-name').textContent=p.name;$('home-pavo').href='#pavo';countdown(p.event_date);setPoster($('pavo-media'),$('pavo-poster'),p.poster_url)}else{$('home-event-name').textContent='Discover events.';$('home-pavo').href='#events';$('days').textContent='—';$('days-lab').textContent='Event updates';$('status').textContent='Event updates'}others.replaceChildren(...upcoming.filter(e=>e!==p).map(catalogueCard));$('past-more').replaceChildren(...past.filter(e=>e!==p).reverse().map(catalogueCard));renderDetail()}catch{unavailable('Event updates are temporarily unavailable. Please check back.')}}
+async function refresh(){try{const es=await get('events?select=id,name,description,venue,event_date,poster_url,status,sales_status&status=in.(published,sold_out)&order=event_date.asc');const p=es.find(e=>/^pavo\b/i.test(e.name)),upcoming=es.filter(e=>!isPast(e)),past=es.filter(isPast);let types=[];if(upcoming.some(e=>e.status==='published'&&e.sales_status==='open')){try{types=await get('ticket_types?select=event_id,name,price&active=eq.true')}catch{types=[]}}events=es;allTypes=types;loaded=true;loadError='';current=p||null;passes=types.filter(t=>t.event_id===p?.id);if(p?.poster_url)setArchivePoster(p.poster_url);event.hidden=!p||isPast(p);$('event-status').textContent=upcoming.length?upcoming.length+' upcoming event'+(upcoming.length===1?'':'s'):'No upcoming events right now.';if(p&&!isPast(p)){const f=eventInfo(p);$('listing-pavo-name').textContent=p.name;event.setAttribute('aria-label','Open '+p.name+' event details');event.title=p.name;$('card-pavo-date').textContent=shortDate(p.event_date);$('card-pavo-venue').textContent=p.venue||'Venue to be announced';updatePrice($('pavo-price'),$('pavo-min-price'),f.prices);$('pavo-availability').textContent=f.status;$('pavo-availability').dataset.state=f.state;$('home-event-name').textContent=p.name;$('home-pavo').href='#pavo';countdown(p.event_date);setPoster($('pavo-media'),$('pavo-poster'),p.poster_url)}else{$('home-event-name').textContent='Discover events.';$('home-pavo').href='#events';$('days').textContent='—';$('days-lab').textContent='Event updates';$('status').textContent='Event updates'}others.replaceChildren(...upcoming.filter(e=>e!==p).map(catalogueCard));$('past-more').replaceChildren(...past.filter(e=>e!==p).reverse().map(catalogueCard));renderDetail()}catch{unavailable('Event updates are temporarily unavailable. Please check back.')}}
 addEventListener('hashchange',renderDetail);renderDetail();refresh();setInterval(refresh,60000);addEventListener('pageshow',e=>{if(e.persisted)refresh()});
 </script></body>
 </html>
