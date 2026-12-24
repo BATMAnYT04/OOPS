@@ -1,5 +1,6 @@
 import {json,db,validSignature} from '../_lib/util.js';
-export async function onRequestPost({request,env}){
+import {sendConfirmation} from '../_lib/email.js';
+export async function onRequestPost({request,env,waitUntil}){
   const raw=await request.text();
   if(!await validSignature(env.RAZORPAY_WEBHOOK_SECRET,raw,request.headers.get('x-razorpay-signature')))return json({error:'Invalid signature'},400);
   try{
@@ -7,6 +8,7 @@ export async function onRequestPost({request,env}){
     if(body.event==='order.paid'){
       const o=body.payload.order.entity;
       await db(env,'rpc/mark_order_paid','POST',{p_ref:o.id,p_paise:o.amount_paid});
+      waitUntil(sendConfirmation(env,o.id));
     }
     return json({ok:true});
   }catch(e){
